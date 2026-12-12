@@ -347,7 +347,7 @@
 
                             <div class="my-auto px-3 py-4 rounded-2xl bg-[#0b041c]/65 backdrop-blur-sm border border-purple-300/25">
                                 <p id="cardMessageDisplay" class="text-base sm:text-xl script-calligraphy text-purple-50 leading-relaxed">
-                                    ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! მთაწმინდის ზამთრის ფერწერის სითბოსა და სიმშვიდეში გისურვებ ბედნიერებას, სიყვარულს და ყველა სურვილის ასრულებას! 💜✨
+                                    ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! გისურვებ ულევ ბედნიერებას, სითბოს, სიყვარულს და ყველა სანუკვარი სურვილის ასრულებას! 💜✨
                                 </p>
                             </div>
 
@@ -365,11 +365,11 @@
                     <div class="w-full max-w-[520px] mt-3 lavender-glass rounded-2xl p-3 space-y-2 shadow-lg">
                         <div class="flex items-center justify-between gap-2">
                             <button type="button" onclick="cycleMessage(-1)" class="px-2.5 py-1 rounded-xl bg-purple-900/90 hover:bg-purple-800 text-xs font-bold border border-purple-400/30">← წინა</button>
-                            <span id="messageSlideCounter" class="text-[11px] font-bold text-purple-200 text-center">მილოცვა 1 / 4 — თბილი და ზამთრული</span>
+                            <span id="messageSlideCounter" class="text-[11px] font-bold text-purple-200 text-center">მილოცვა 1 / 10 — თბილი და გულწრფელი</span>
                             <button type="button" onclick="cycleMessage(1)" class="px-2.5 py-1 rounded-xl bg-purple-900/90 hover:bg-purple-800 text-xs font-bold border border-purple-400/30">შემდეგი →</button>
                         </div>
 
-                        <textarea id="customMessageInput" rows="2" oninput="updateCardText(this.value)" class="w-full rounded-xl border border-purple-400/30 px-3 py-1.5 text-sm script-calligraphy text-purple-50 bg-[#120726]/90 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! მთაწმინდის ზამთრის ფერწერის სითბოსა და სიმშვიდეში გისურვებ ბედნიერებას, სიყვარულს და ყველა სურვილის ასრულებას! 💜✨</textarea>
+                        <textarea id="customMessageInput" rows="2" oninput="updateCardText(this.value)" class="w-full rounded-xl border border-purple-400/30 px-3 py-1.5 text-sm script-calligraphy text-purple-50 bg-[#120726]/90 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! გისურვებ ულევ ბედნიერებას, სითბოს, სიყვარულს და ყველა სანუკვარი სურვილის ასრულებას! 💜✨</textarea>
 
                         <!-- Unified Card Designs & Stickers Inside One Single Window -->
                         <div class="pt-2 border-t border-purple-500/25 space-y-2.5">
@@ -753,11 +753,6 @@
                 <a id="sofiShareableLinkBox" href="#" target="_blank" class="hidden mt-2 text-[11px] font-bold text-fuchsia-300 underline break-all text-center"></a>
             </div>
 
-            <div class="bg-[#0d041d]/90 rounded-2xl p-3 border border-purple-500/35 mb-5 flex flex-col items-center">
-                <img id="finalCardPreviewImg" src="" alt="სოფის ბარათი" class="max-h-72 rounded-xl shadow-lg object-contain">
-                <p id="modalSenderSummary" class="text-xs text-purple-200 mt-2.5 font-bold"></p>
-            </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button onclick="downloadFinalCard()" class="py-3 px-3 rounded-2xl bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-400/30 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shadow-sm">
                     <span>📥</span>
@@ -805,7 +800,7 @@
         const cardDesignPresets = [
             {
                 id: 'tbilisi-night',
-                label: 'მთაწმინდის ღამე',
+                label: 'ვარსკვლავიანი ღამე',
                 scene: 'tbilisi',
                 skyTop: '#09041a',
                 skyMid: '#1d0b44',
@@ -866,16 +861,28 @@
         ];
 
         const messageTemplates = [
-            "ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! მთაწმინდის ზამთრის ფერწერის სითბოსა და სიმშვიდეში გისურვებ ბედნიერებას, სიყვარულს და ყველა სურვილის ასრულებას! 💜✨",
-            "სოფი, გილოცავ დაბადების დღეს! 🥳 სულ ასეთი კაშკაშა, მხიარული, ენერგიული და გამორჩეული ყოფილიყი! ბევრი სიხარული, ტკბილი წუთები და ულევი პოზიტივი შენსკენ! 💜",
-            "ძვირფასო სოფი, დაე, შენი ყოველი დღე ზღაპარივით ლამაზი, მუსიკასავით ჰარმონიული და სიყვარულით სავსე ყოფილიყოს. გისურვებ ბედნიერებას და იმ სინათლეს, რომელსაც გარშემომყოფებს ჩუქნი! ✨💜",
-            "ჩვენი ჯგუფის დედოფალს — სოფის, ვულოცავ დაბადების დღეს! 👑 იბრწყინე, იცინე და აისრულე ყველა ყველაზე სანუკვარი სურვილი! ძალიან გვიყვარხარ! 💜"
+            "ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! გისურვებ ულევ ბედნიერებას, სითბოს, სიყვარულს და ყველა სანუკვარი სურვილის ასრულებას! 💜✨",
+            "სოფი, გილოცავ დაბადების დღეს! 🥳 სულ ასეთი კაშკაშა, მხიარული, ენერგიული და გამორჩეული ყოფილიყავი! ბევრი სიხარული და ულევი პოზიტივი შენსკენ! 💜",
+            "ძვირფასო სოფი, დაე, შენი ყოველი დღე ზღაპარივით ლამაზი, მუსიკასავით ჰარმონიული და სიყვარულით სავსე ყოფილიყოს. გისურვებ იმ სინათლეს, რომელსაც გარშემომყოფებს ჩუქნი! ✨💜",
+            "ჩვენი ჯგუფის დედოფალს — სოფის, ვულოცავ დაბადების დღეს! 👑 იბრწყინე, იცინე და აისრულე ყველა ყველაზე დიდი ოცნება! ძალიან გვიყვარხარ! 💜",
+            "სოფი, დაბადების დღეს გილოცავ! 🎂 გისურვებ ისეთ წელს, სადაც ყოველი დილა ღიმილით იწყება, ყოველი ნაბიჯი წარმატებით სრულდება და ირგვლივ სულ საყვარელი ადამიანები გყავს! 🌟",
+            "საყვარელო სოფი, შენი დაბადების დღე კიდევ ერთი მშვენიერი მიზეზია, რომ გითხრათ, რამდენად ძვირფასი ხარ ჩვენთვის! იყავი მუდამ ლაღი, ბედნიერი და შთაგონებული! 💫💜",
+            "გილოცავ, სოფი! 🥂 გისურვებ უსაზღვრო ენერგიას, ახალ აღმოჩენებს, დაუვიწყარ თავგადასავლებს და ისეთ ბედნიერებას, რომელიც არასდროს მთავრდება! ✨🎈",
+            "ძვირფასო სოფი, გისურვებ ჯანმრთელობას, სულის სიმშვიდეს, დიდ სიყვარულს და იმ ყველაფრის ახდენას, რასაც სანთლების ჩაქრობისას ჩაიფიქრებ! 🕯️💜",
+            "სოფი, დღეს შენი დღეა! 🌸 დაე, ცხოვრებამ ყოველთვის გულუხვად დაგაჯილდოოს სიხარულით, ერთგული მეგობრებითა და ბრწყინვალე გამარჯვებებით! გილოცავ! 💖",
+            "ჩვენო უსაყვარლესო სოფი, გილოცავ დაბადების დღეს! 🎁 არასდროს შეწყვიტო ოცნება და ღიმილი — შენით ყოველი დღე უფრო ფერადი და თბილია! 💜✨"
         ];
         const messageLabels = [
-            "მილოცვა 1 / 4 — თბილი და ზამთრული",
-            "მილოცვა 2 / 4 — მხიარული და ენერგიული",
-            "მილოცვა 3 / 4 — გულწრფელი და ნაზი",
-            "მილოცვა 4 / 4 — სადღესასწაულო"
+            "მილოცვა 1 / 10 — თბილი და გულწრფელი",
+            "მილოცვა 2 / 10 — მხიარული და ენერგიული",
+            "მილოცვა 3 / 10 — პოეტური და ნაზი",
+            "მილოცვა 4 / 10 — სადღესასწაულო",
+            "მილოცვა 5 / 10 — წარმატებისა და სიხარულის",
+            "მილოცვა 6 / 10 — მეგობრული და თბილი",
+            "მილოცვა 7 / 10 — თავგადასავლების",
+            "მილოცვა 8 / 10 — სურვილების ასრულების",
+            "მილოცვა 9 / 10 — ბრწყინვალე დღის",
+            "მილოცვა 10 / 10 — განსაკუთრებული"
         ];
         let currentMessageIndex = 0;
 
@@ -1196,7 +1203,7 @@
 
                 sky.appendChild(sleigh);
 
-                const duration = 11500;
+                const duration = 18000;
                 const startTime = performance.now();
                 let droppedCount = 0;
                 let currentX = -360;
@@ -1239,7 +1246,7 @@
             }
 
             setTimeout(launchVectorSleighRun, 650);
-            setInterval(launchVectorSleighRun, 12000);
+            setInterval(launchVectorSleighRun, 18500);
         }
 
         function spawnPoppableGiftFromSanta(startX, startY) {
@@ -1247,12 +1254,30 @@
             if (!sky) return;
 
             const gift = document.createElement('div');
-            gift.className = 'santa-dropped-gift pointer-events-auto text-2xl sm:text-3xl';
+            gift.className = 'santa-dropped-gift pointer-events-auto text-2xl sm:text-3xl flex items-center justify-center';
             let posX = Math.max(12, Math.min(window.innerWidth - 52, startX));
             let posY = Math.max(40, startY);
             gift.style.left = posX + 'px';
             gift.style.top = posY + 'px';
-            gift.textContent = Math.random() > 0.45 ? '🎁' : '🧸';
+
+            // წითელი ლოგოს ფორმა (მხოლოდ წითელი ელემენტები, გამჭვირვალე ფონით)
+            const redLogoSvg = `
+                <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-9 sm:h-9 overflow-visible" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));">
+                    <!-- ზედა მარჯვენა წითელი კუთხე -->
+                    <polygon points="44,8 92,8 92,56 72,56 72,28 44,28" fill="#d9261c" stroke="#fca5a5" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- ქვედა მარცხენა წითელი საფეხუროვანი ფორმა -->
+                    <polygon points="8,28 24,28 24,52 48,52 48,74 72,74 72,92 8,92" fill="#d9261c" stroke="#fca5a5" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+            `;
+
+            const pick = Math.random();
+            if (pick < 0.36) {
+                gift.innerHTML = redLogoSvg;
+            } else if (pick < 0.68) {
+                gift.textContent = '🎁';
+            } else {
+                gift.textContent = '🧸';
+            }
             gift.title = 'დააჭირე, რომ გასკდეს და კამფეტები დაიყაროს!';
 
             let popped = false;
@@ -1425,7 +1450,7 @@
                 ctx.fill();
             }
 
-            // Mtatsminda / Winter Hills silhouette
+            // Winter Hills silhouette
             ctx.fillStyle = 'rgba(13, 5, 32, 0.88)';
             ctx.beginPath();
             ctx.moveTo(0, height * 0.68);
@@ -1437,7 +1462,7 @@
             ctx.fill();
 
             if (preset.scene === 'tbilisi' || preset.scene === 'winter') {
-                // Glowing funicular line & station lights
+                // Glowing festive line & lights
                 ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
                 ctx.lineWidth = 2;
                 ctx.setLineDash([4, 4]);
@@ -1577,7 +1602,7 @@
                 return;
             }
             const clean = (nameVal || '').trim();
-            sig.textContent = clean ? `სიყვარულით, ${clean}-ისგან 💜` : 'სიყვარულით, შენი ჯგუფელისგან 💜';
+            sig.textContent = clean ? `სიყვარულით, ${clean}სგან 💜` : 'სიყვარულით, შენი ჯგუფელისგან 💜';
         }
 
         function toggleIncognito() {
@@ -2714,3 +2739,49 @@
                 console.error('Failed to parse Sofi gift URL:', err);
             }
         }
+
+        function closeSendModal() {
+            const modal = document.getElementById('sendModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function downloadFinalCard() {
+            const img = document.getElementById('finalCardPreviewImg');
+            if (!img || !img.src) return;
+            const link = document.createElement('a');
+            link.download = 'sofi-birthday-card.png';
+            link.href = img.src;
+            link.click();
+            showToast('📥 ბარათი ჩამოიტვირთა!');
+        }
+
+        async function copyCardImageToClipboard() {
+            const img = document.getElementById('finalCardPreviewImg');
+            if (!img || !img.src) return;
+            try {
+                const res = await fetch(img.src);
+                const blob = await res.blob();
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                showToast('📋 სურათი დაკოპირდა ბუფერში!');
+            } catch (_) {
+                showToast('⚠️ კოპირება ვერ მოხერხდა, გამოიყენე ჩამოტვირთვა');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const textEl = document.getElementById('toastMessage');
+            if (!box || !textEl) return;
+            textEl.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
