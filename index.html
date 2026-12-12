@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 სოფის დაბადების დღის და საახალწლო სტუდია 💜</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Georgian Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+Georgian:wght@300;400;600;700;800&family=Noto+Serif+Georgian:ital,wght@0,400;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+    <!-- BPG Nino Mtavruli -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bpg-nino-mtavruli@1.0.0/css/bpg-nino-mtavruli.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==========================================
+           GEORGIAN CALLIGRAPHIC & DECORATIVE FONTS
+           ========================================== */
+        .font-geo-sans {
+            font-family: 'Noto Sans Georgian', sans-serif;
+        }
+        .font-geo-serif {
+            font-family: 'Noto Serif Georgian', serif;
+        }
+        .font-geo-mtavruli {
+            font-family: 'BPG Nino Mtavruli', 'Noto Serif Georgian', serif;
+            letter-spacing: 0.05em;
+        }
+        .font-geo-ornate {
+            font-family: 'Noto Serif Georgian', serif;
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==========================================
+           LAVENDER & VELVET TWILIGHT STUDIO BACKDROP
+           ========================================== */
+        @keyframes lavenderAurora {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .lavender-studio-bg {
+            background: radial-gradient(circle at 20% 15%, rgba(126, 34, 206, 0.28), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(192, 38, 211, 0.2), transparent 42%),
+                        linear-gradient(-45deg, #070311, #120726, #190933, #0b0519, #1d0938);
+            background-size: 400% 400%;
+            animation: lavenderAurora 18s ease infinite;
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh) translateX(0px) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(108vh) translateX(28px) rotate(360deg); opacity: 0; }
+        }
+        .ambient-snowflake {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: snowfall linear infinite;
+            filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.55));
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-soft-pulse {
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        /* ==========================================
+           ILLUSTRATED STICKERS (3D DEPTH & GLOSS)
+           ========================================== */
+        .placed-sticker {
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            z-index: 28;
+            filter: drop-shadow(0 10px 14px rgba(30, 10, 60, 0.38));
+            transition: filter 0.2s ease;
+        }
+        .placed-sticker:hover {
+            filter: drop-shadow(0 14px 20px rgba(192, 38, 211, 0.55));
+        }
+        .placed-sticker.selected {
+            outline: 2px dashed #f0abfc;
+            outline-offset: 4px;
+            border-radius: 14px;
+        }
+        .sticker-controls {
+            display: none;
+        }
+        .placed-sticker.selected .sticker-controls {
+            display: flex;
+        }
+
+        .lavender-glass {
+            background: rgba(18, 7, 38, 0.84);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(192, 132, 252, 0.32);
+        }
+
+        @keyframes giftFloatBob {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-7px) rotate(5deg); }
+        }
+        .santa-dropped-gift {
+            position: fixed;
+            cursor: pointer;
+            z-index: 42;
+            user-select: none;
+            animation: giftFloatBob 1.9s ease-in-out infinite;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+        }
+
+        /* Handwritten / Calligraphic Georgian Script Style */
+        .script-calligraphy {
+            font-family: 'Caveat', 'Noto Serif Georgian', 'Sylfaen', cursive, serif;
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 0.035em;
+            text-shadow: 0 2px 12px rgba(217, 70, 239, 0.35);
+        }
+        .script-handletter {
+            font-family: 'Caveat', 'Noto Serif Georgian', 'Sylfaen', cursive, serif;
+            font-style: italic;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        .script-ornate-serif {
+            font-family: 'BPG Nino Mtavruli', 'Noto Serif Georgian', serif;
+            letter-spacing: 0.07em;
+        }
+
+        /* Realistic Dotted Die (1-6 Pips) */
+        .dotted-die {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #ffffff, #f3e8ff);
+            border: 3px solid #d946ef;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 -4px 8px rgba(168, 85, 247, 0.28);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 10px;
+            gap: 4px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .dotted-die:hover {
+            transform: scale(1.08) rotate(-4deg);
+        }
+        .die-pip {
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #7e22ce, #3b0764);
+            margin: auto;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+        .die-pip.on {
+            opacity: 1;
+        }
+        @keyframes dieShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-16deg) scale(1.12); }
+            50% { transform: rotate(14deg) scale(1.15); }
+            75% { transform: rotate(-10deg) scale(1.08); }
+        }
+        .die-rolling {
+            animation: dieShake 0.45s ease-in-out infinite;
+        }
+
+        /* Floating Speech Callouts from Vector Sleigh */
+        @keyframes bubblePop {
+            0% { transform: translateX(-50%) translateY(6px) scale(0.9); opacity: 0; }
+            12% { transform: translateX(-50%) translateY(0px) scale(1); opacity: 1; }
+            88% { transform: translateX(-50%) translateY(0px) scale(1); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(-6px) scale(0.95); opacity: 0; }
+        }
+        .sleigh-callout {
+            position: absolute;
+            bottom: 112%;
+            left: 38%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            border: 2.5px solid #e11d48;
+            color: #1e1b4b;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.25;
+            white-space: nowrap;
+            z-index: 60;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(244, 63, 94, 0.45);
+            animation: bubblePop 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .sleigh-callout::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 7px 7px 0 7px;
+            border-style: solid;
+            border-color: #e11d48 transparent transparent transparent;
+        }
+
+        /* Confetti Paper Sheets Erupting from Bottom Box */
+        @keyframes paperFly {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+                opacity: 1;
+            }
+            65% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(var(--dx, 0px), var(--dy, -260px), 0) rotate(var(--rot, 540deg)) scale(1.05);
+                opacity: 0;
+            }
+        }
+        .confetti-sheet {
+            position: fixed;
+            pointer-events: none;
+            z-index: 45;
+            border-radius: 3px;
+            animation: paperFly var(--dur, 1.45s) cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 999px; }
+    </style>
+</head>
+<body class="font-geo-sans lavender-studio-bg min-h-screen text-purple-100 relative overflow-x-hidden selection:bg-fuchsia-700 selection:text-white">
+
+    <!-- Falling Snowflakes & Lavender Sparkles Layer -->
+    <div id="ambientSnowLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Animated Santa Sleigh & Poppable Dropped Gifts Layer -->
+    <div id="santaSkyLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-40"></div>
+
+    <!-- ==========================================
+         TOP LAVENDER HEADER BAR (NO "ახალი წელი" TITLE)
+         ========================================== -->
+    <header class="relative z-30 bg-[#0d051d]/85 backdrop-blur-xl border-b border-purple-500/30 sticky top-0 shadow-lg shadow-purple-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Clean Birthday Studio Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-700 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white text-xl shadow-lg shadow-purple-500/40 animate-soft-pulse">
+                    💜
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold font-geo-mtavruli bg-gradient-to-r from-purple-200 via-fuchsia-200 to-violet-300 bg-clip-text text-transparent">
+                        დაბადების დღის მისალოცი ბარათი
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Main Mode Tabs -->
+            <div id="studioTabsBar" class="flex bg-[#1a0b36]/95 p-1 rounded-2xl border border-purple-500/30 shadow-inner order-3 lg:order-2 w-full lg:w-auto justify-center gap-1">
+                <button id="tabCardBtn" onclick="switchPage('card')" class="flex-1 lg:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow-md">
+                    <span>💌</span>
+                    <span>1. ბარათი</span>
+                </button>
+                <button id="tabDrawBtn" onclick="switchPage('draw')" class="flex-1 lg:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-purple-200 hover:bg-purple-900/50">
+                    <span>🎨</span>
+                    <span>2. ნახატი</span>
+                </button>
+                <button id="tabGameBtn" onclick="switchPage('game')" class="flex-1 lg:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-purple-200 hover:bg-purple-900/50">
+                    <span>🎲</span>
+                    <span>3. თამაში</span>
+                </button>
+            </div>
+
+            <!-- Live Sofi Preview Toggle -->
+            <div class="order-2 lg:order-3 flex items-center gap-2">
+                <button id="previewToggleBtn" onclick="toggleSofiPreviewMode()" class="px-3.5 py-2 rounded-2xl bg-purple-900 hover:bg-purple-800 text-purple-50 font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-1.5 border border-purple-400/40">
+                    <span>👁️</span>
+                    <span id="previewToggleText">სოფის ხედით</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         SOFI'S RECIPIENT EXPERIENCE BANNER (PREVIEW MODE)
+         ========================================== -->
+    <div id="sofiPreviewBanner" class="hidden relative z-20 bg-gradient-to-r from-purple-900 via-indigo-900 to-fuchsia-900 text-white py-3 px-4 shadow-lg border-b border-purple-400/30">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">👑</span>
+                <div>
+                    <p class="text-sm font-extrabold font-geo-mtavruli">ასე გაიხსნება საჩუქარი უშუალოდ სოფისთვის!</p>
+                    <p class="text-xs text-purple-200">სოფი ნახავს მისალოც ბარათს, შენს ნახატს და ითამაშებს მიმაგრებულ თამაშს 💜</p>
+                </div>
+            </div>
+            <button onclick="toggleSofiPreviewMode()" class="px-4 py-1.5 rounded-xl bg-white text-purple-950 font-extrabold text-xs hover:bg-purple-100 transition shadow">
+                ✏️ რედაქტირებაზე დაბრუნება
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN WORKSPACE
+         ========================================== -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- STUDIO BUILDER VIEW -->
+        <div id="builderWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN (7 cols): ILLUSTRATED CARD / DRAWING SHEET / PARTY GAME -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+
+                <!-- ==========================================
+                     TAB 1: ILLUSTRATED BIRTHDAY CARD ("1. ბარათი")
+                     ========================================== -->
+                <div id="pageCardSection" class="w-full flex flex-col items-center" onclick="deselectStickers(event)">
+                    <div class="w-full max-w-[520px] rounded-[2rem] overflow-hidden shadow-2xl border-2 border-purple-400/50 relative aspect-[7/8] bg-[#14072c]">
+                        <img id="cardArtworkBg" src="" alt="ბარათის ფონი" class="hidden w-full h-full object-cover absolute inset-0 z-[1]">
+                        <canvas id="cardSceneCanvas" class="w-full h-full block absolute inset-0 z-[1]"></canvas>
+                        <div id="cardMoodTint" class="pointer-events-none absolute inset-0 z-[2] bg-indigo-950/20 transition-all duration-300"></div>
+                        <div id="ornamentLayer" class="pointer-events-none absolute inset-0 z-[5] text-purple-200/80"></div>
+
+                        <div class="relative z-10 h-full flex flex-col justify-between p-7 sm:p-10 text-center">
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-fuchsia-200 tracking-wide">
+                                    ✨ გილოცავ დაბადების დღეს ✨
+                                </p>
+                                <h2 id="cardHeading" class="mt-2 text-2xl sm:text-4xl font-extrabold script-calligraphy text-white">
+                                    ძვირფასო სოფი!
+                                </h2>
+                            </div>
+
+                            <div class="my-auto px-3 py-4 rounded-2xl bg-[#0b041c]/65 backdrop-blur-sm border border-purple-300/25">
+                                <p id="cardMessageDisplay" class="text-base sm:text-xl script-calligraphy text-purple-50 leading-relaxed">
+                                    ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! მთაწმინდის ზამთრის ფერწერის სითბოსა და სიმშვიდეში გისურვებ ბედნიერებას, სიყვარულს და ყველა სურვილის ასრულებას! 💜✨
+                                </p>
+                            </div>
+
+                            <div>
+                                <p id="cardSignatureDisplay" class="text-base sm:text-lg font-bold script-handletter text-fuchsia-200">
+                                    სიყვარულით, შენი ჯგუფელისგან 💜
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="cardStickersLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+                    </div>
+
+                    <!-- Compact Message Switcher & Custom Text Box Below Card -->
+                    <div class="w-full max-w-[520px] mt-3 lavender-glass rounded-2xl p-3 space-y-2 shadow-lg">
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="cycleMessage(-1)" class="px-2.5 py-1 rounded-xl bg-purple-900/90 hover:bg-purple-800 text-xs font-bold border border-purple-400/30">← წინა</button>
+                            <span id="messageSlideCounter" class="text-[11px] font-bold text-purple-200 text-center">მილოცვა 1 / 4 — თბილი და ზამთრული</span>
+                            <button type="button" onclick="cycleMessage(1)" class="px-2.5 py-1 rounded-xl bg-purple-900/90 hover:bg-purple-800 text-xs font-bold border border-purple-400/30">შემდეგი →</button>
+                        </div>
+
+                        <textarea id="customMessageInput" rows="2" oninput="updateCardText(this.value)" class="w-full rounded-xl border border-purple-400/30 px-3 py-1.5 text-sm script-calligraphy text-purple-50 bg-[#120726]/90 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! მთაწმინდის ზამთრის ფერწერის სითბოსა და სიმშვიდეში გისურვებ ბედნიერებას, სიყვარულს და ყველა სურვილის ასრულებას! 💜✨</textarea>
+
+                        <!-- Unified Card Designs & Stickers Inside One Single Window -->
+                        <div class="pt-2 border-t border-purple-500/25 space-y-2.5">
+                            <div>
+                                <span class="block text-[11px] font-extrabold text-purple-200 mb-1.5">🖼️ ბარათის ილუსტრაცია და ფერი:</span>
+                                <div id="cardDesignMatrixGrid" class="grid grid-cols-6 gap-1.5"></div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-extrabold text-purple-200">🧸 სტიკერები:</span>
+                                    <button type="button" onclick="clearCardStickers()" class="px-2 py-0.5 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-400/30 text-[11px] flex items-center gap-1 transition" title="სტიკერების გასუფთავება">
+                                        <span>🧹</span>
+                                    </button>
+                                </div>
+                                <div id="stickerPickerGrid" class="grid grid-cols-6 sm:grid-cols-12 gap-1 bg-[#120726]/85 p-1.5 rounded-xl border border-purple-500/25"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 2: DRAWING SHEET FOR SOFI ("2. ნახატი")
+                     ========================================== -->
+                <div id="pageDrawSection" class="hidden w-full flex-col items-center">
+                    <div class="w-full max-w-[600px] lavender-glass rounded-[2rem] shadow-2xl p-4 sm:p-5 border-2 border-purple-400/40">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-sm sm:text-base font-extrabold font-geo-mtavruli text-purple-100">
+                                🎨 დაუხატე პატარა ნახატი სოფის
+                            </h3>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="undoCanvas()" class="px-2.5 py-1 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-400/30 text-xs font-bold transition" title="უკან დაბრუნება">↩️</button>
+                                <button type="button" onclick="clearDrawingCanvas()" class="px-2.5 py-1 rounded-xl bg-fuchsia-950/80 hover:bg-fuchsia-900 text-fuchsia-200 border border-fuchsia-400/30 text-xs font-bold transition" title="გასუფთავება">🧹</button>
+                            </div>
+                        </div>
+
+                        <!-- Brush & Full Color Spectrum Controls -->
+                        <div class="space-y-2.5 mb-3 bg-[#120726]/85 p-3 rounded-2xl border border-purple-500/25">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" id="brushNormalBtn" onclick="setBrushMode('normal')" class="px-2.5 py-1 rounded-lg bg-purple-700 text-white text-[11px] font-bold shadow-sm transition">ფუნჯი</button>
+                                    <button type="button" id="brushNeonBtn" onclick="setBrushMode('neon')" class="px-2.5 py-1 rounded-lg bg-[#241047] text-purple-100 border border-purple-400/30 text-[11px] font-bold shadow-sm transition">ნეონი</button>
+                                    <button type="button" id="brushSparkleBtn" onclick="setBrushMode('sparkle')" class="px-2.5 py-1 rounded-lg bg-[#241047] text-purple-100 border border-purple-400/30 text-[11px] font-bold shadow-sm transition">ბრჭყვიალი</button>
+                                    <button type="button" id="eraserBtn" onclick="toggleEraser()" class="px-2.5 py-1 rounded-lg bg-[#241047] text-purple-100 border border-purple-400/30 text-[11px] font-bold shadow-sm transition" title="საშლელი">🧽</button>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] text-purple-300">სისქე:</span>
+                                    <input id="brushSizeInput" type="range" min="2" max="22" value="5" class="w-20 accent-fuchsia-500" title="ფუნჯის სისქე">
+                                </div>
+                            </div>
+
+                            <!-- Rich 14-Color Palette + Custom Color Spectrum Picker -->
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-purple-500/20">
+                                <button type="button" onclick="setBrushColor('#f43f5e')" class="w-5 h-5 rounded-full bg-rose-500 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#fb7185')" class="w-5 h-5 rounded-full bg-rose-400 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#f97316')" class="w-5 h-5 rounded-full bg-orange-500 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#facc15')" class="w-5 h-5 rounded-full bg-yellow-400 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#4ade80')" class="w-5 h-5 rounded-full bg-green-400 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#10b981')" class="w-5 h-5 rounded-full bg-emerald-500 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#2dd4bf')" class="w-5 h-5 rounded-full bg-teal-400 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#38bdf8')" class="w-5 h-5 rounded-full bg-sky-400 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#6366f1')" class="w-5 h-5 rounded-full bg-indigo-500 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#a855f7')" class="w-5 h-5 rounded-full bg-purple-500 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#e879f9')" class="w-5 h-5 rounded-full bg-fuchsia-400 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#78350f')" class="w-5 h-5 rounded-full bg-amber-900 border border-white/70"></button>
+                                <button type="button" onclick="setBrushColor('#ffffff')" class="w-5 h-5 rounded-full bg-white border border-purple-300"></button>
+                                <button type="button" onclick="setBrushColor('#0f172a')" class="w-5 h-5 rounded-full bg-slate-900 border border-purple-300"></button>
+                                <label class="ml-auto flex items-center gap-1 px-2 py-0.5 rounded-lg bg-purple-900/80 border border-purple-400/40 text-[10px] font-bold text-purple-100 cursor-pointer" title="ნებისმიერი ფერი სპექტრიდან">
+                                    <span>🌈 სპექტრი</span>
+                                    <input type="color" value="#e879f9" oninput="setBrushColor(this.value)" class="w-5 h-5 bg-transparent border-0 cursor-pointer">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Paper Tone Switcher -->
+                        <div class="flex items-center justify-between gap-2 mb-2.5 text-[11px] text-purple-200">
+                            <span>ფურცლის ფერი:</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setPaperBg('#faf5ff')" class="px-2 py-0.5 rounded-lg bg-[#faf5ff] text-purple-950 font-bold border border-purple-300">იასამნისფერი ღია</button>
+                                <button type="button" onclick="setPaperBg('#2e1065')" class="px-2 py-0.5 rounded-lg bg-[#2e1065] text-purple-100 font-bold border border-purple-400/40">ღამის იისფერი</button>
+                                <button type="button" onclick="setPaperBg('#fffbeb')" class="px-2 py-0.5 rounded-lg bg-[#fffbeb] text-purple-950 font-bold border border-purple-300">კრემისფერი</button>
+                            </div>
+                        </div>
+
+                        <!-- Drawing Canvas Stage -->
+                        <div id="drawingWrapper" style="background-color: #faf5ff;" class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-purple-300/60 shadow-inner">
+                            <canvas id="drawingCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+                            <div id="drawStickersLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-20"></div>
+                        </div>
+
+                        <!-- Birthday Stickers Grid for Drawing Sheet (Teddy Bears, Hearts, Gift Boxes, etc.) -->
+                        <div class="mt-3 bg-[#120726]/85 p-3 rounded-2xl border border-purple-500/25">
+                            <span class="block text-xs font-bold text-purple-100 mb-2">🧸 დაბადების დღის სტიკერები ნახატზე:</span>
+                            <div id="drawStickerQuickBar" class="grid grid-cols-5 sm:grid-cols-6 gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 3: ILLUSTRATED BIRTHDAY PARTY GAMES ("3. თამაში")
+                     ========================================== -->
+                <div id="pageGameSection" class="hidden w-full flex-col items-center">
+                    <div class="w-full max-w-[600px] lavender-glass rounded-[2rem] shadow-2xl p-5 sm:p-6 border-2 border-purple-400/40 relative overflow-hidden">
+                        <!-- Top Toggle: Send With Game vs Without Game -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-[#120726]/90 p-3 rounded-2xl border border-purple-400/35 relative z-10">
+                            <span class="text-xs sm:text-sm font-extrabold text-purple-100">🎁 გავაგზავნოთ თამაში ბარათთან ერთად?</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="includeGameYesBtn" onclick="setIncludeGame(true)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white text-xs font-extrabold shadow transition">
+                                    ✅ კი, თამაშით
+                                </button>
+                                <button type="button" id="includeGameNoBtn" onclick="setIncludeGame(false)" class="px-3 py-1.5 rounded-xl bg-[#241047] text-purple-200 border border-purple-400/30 text-xs font-bold transition">
+                                    ❌ თამაშის გარეშე
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="gameDisabledNotice" class="hidden text-center py-8 px-4 bg-[#120726]/70 rounded-2xl border border-purple-500/25 mb-3">
+                            <p class="text-sm font-bold text-purple-200">ბარათი გაიგზავნება თამაშის გარეშე 💜</p>
+                            <p class="text-xs text-purple-300/80 mt-1">თუ გინდა თამაშის დამატება, ზემოთ აირჩიე „კი, თამაშით“.</p>
+                        </div>
+
+                        <div id="gameActiveContainer" class="space-y-4 relative z-10">
+                            <p class="text-xs font-extrabold text-fuchsia-200 text-center bg-purple-950/60 py-1.5 px-3 rounded-xl border border-purple-400/25">
+                                ✨ აირჩიე ერთ-ერთი თამაში ამ სამიდან:
+                            </p>
+
+                            <!-- Game Type Selector Pills -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <button id="gameSelectWheel" type="button" onclick="selectPartyGame('wheel')" class="p-2.5 rounded-2xl bg-gradient-to-br from-purple-700 to-fuchsia-600 text-white font-bold text-xs shadow-md flex flex-col items-center gap-1 transition">
+                                    <span class="text-lg">🎡</span>
+                                    <span>ბედის ბორბალი</span>
+                                </button>
+                                <button id="gameSelectScratch" type="button" onclick="selectPartyGame('scratch')" class="p-2.5 rounded-2xl bg-[#1b0b3a] hover:bg-purple-900/70 text-purple-100 border border-purple-400/30 font-bold text-xs shadow-sm flex flex-col items-center gap-1 transition">
+                                    <span class="text-lg">🪙</span>
+                                    <span>გადასაფხეკი</span>
+                                </button>
+                                <button id="gameSelectTruth" type="button" onclick="selectPartyGame('truth')" class="p-2.5 rounded-2xl bg-[#1b0b3a] hover:bg-purple-900/70 text-purple-100 border border-purple-400/30 font-bold text-xs shadow-sm flex flex-col items-center gap-1 transition">
+                                    <span class="text-lg">🎲</span>
+                                    <span>სიმართლე/გამოწვევა</span>
+                                </button>
+                            </div>
+
+                            <!-- GAME 1: ILLUSTRATED FORTUNE WHEEL + DOTTED DIE BELOW -->
+                            <div id="gameConfigWheel" class="space-y-4">
+                                <!-- Illustrated Wheel Stage -->
+                                <div class="flex flex-col items-center bg-gradient-to-b from-purple-950 via-[#220a47] to-indigo-950 rounded-3xl p-5 text-white shadow-xl border border-purple-400/30 relative overflow-hidden">
+                                    <h4 class="text-sm sm:text-base font-extrabold font-geo-mtavruli text-fuchsia-200 mb-3">
+                                        🎡 სურვილების ბედის ბორბალი
+                                    </h4>
+
+                                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                                        <div class="absolute -top-3 z-20 text-2xl drop-shadow">🔻</div>
+                                        <canvas id="fortuneWheelCanvas" width="280" height="280" class="w-full h-full rounded-full shadow-2xl border-4 border-purple-300"></canvas>
+                                    </div>
+
+                                    <!-- Dotted Die Below Wheel (Click to Roll) -->
+                                    <div class="mt-5 flex flex-col items-center gap-2">
+                                        <button type="button" id="senderDottedDie" onclick="rollSenderDice()" class="dotted-die" title="დააჭირე კამათელს გასაგორებლად">
+                                            <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
+                                            <span class="die-pip"></span><span class="die-pip on"></span><span class="die-pip"></span>
+                                            <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
+                                        </button>
+                                        <span class="text-xs font-bold text-purple-200">დააჭირე კამათელს გასაგორებლად</span>
+                                        <p id="senderDiceStatus" class="text-xs font-extrabold text-center text-amber-200 min-h-[18px]"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Editable Wheel Prizes List -->
+                                <div class="bg-[#120726]/85 rounded-2xl p-3.5 border border-purple-500/30">
+                                    <span class="block text-xs font-extrabold text-purple-100 mb-2">🎁 გათამაშებაში არსებული პრიზები:</span>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5" id="wheelInputsGrid">
+                                        <input type="text" value="ყავა და ნამცხვარი" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="კოკტეილი" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="ტკბილეული" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="საიდუმლო საჩუქარი" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="მარტივი სურვილი" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="სასმელი" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="საყვარელი სნექი" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="რამე ღონისძიებაზე დაპატიჟება" oninput="updateWheelLabels()" class="wheel-opt rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                        <input type="text" value="შემდეგ წელს ცადე(((" oninput="updateWheelLabels()" class="wheel-opt sm:col-span-2 rounded-xl border border-purple-400/30 px-2.5 py-1.5 text-xs font-semibold bg-[#220e46] text-purple-50">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GAME 2: SCRATCH-OFF JOKES, ANECDOTES & SENDER'S CUSTOM JOKE -->
+                            <div id="gameConfigScratch" class="hidden space-y-4">
+                                <div class="bg-[#120726]/85 rounded-2xl p-3.5 border border-purple-500/30 space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-xs font-extrabold text-purple-100">😄 ჩაწერე შენი ხუმრობა ან ამოაგდე ანეკდოტი:</span>
+                                        <button type="button" onclick="pickRandomWeightedJoke()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white text-xs font-extrabold shadow-md transition">
+                                            🎲 შემთხვევითი ხუმრობა / ანეკდოტი (12)
+                                        </button>
+                                    </div>
+                                    <input type="text" id="scratchSecretInput" value="შენ მოიგე უამრავი სიყვარული და ბედნიერება! 💜✨" oninput="updateScratchSecretText(this.value)" placeholder="ჩაწერე შენი ხუმრობა, ანეკდოტი ან სურვილი სოფისთვის..." class="w-full rounded-xl border border-purple-400/30 px-3 py-2 text-xs sm:text-sm font-semibold bg-[#220e46] text-purple-50">
+                                    <p id="scratchProbabilityBadge" class="text-[11px] text-fuchsia-200/90 font-semibold"></p>
+                                </div>
+
+                                <div class="flex flex-col items-center bg-gradient-to-br from-purple-950 via-[#250c4e] to-fuchsia-950 rounded-3xl p-5 text-white shadow-xl border border-purple-400/30">
+                                    <p class="text-xs text-purple-200 mb-2">გადაფხიკე მაუსით ან თითით:</p>
+                                    <div class="relative w-full max-w-sm h-36 rounded-2xl overflow-hidden border-2 border-purple-300 bg-gradient-to-r from-purple-100 via-fuchsia-100 to-indigo-100 flex items-center justify-center p-4 text-center shadow-inner">
+                                        <p id="scratchHiddenTextPreview" class="text-sm sm:text-base font-extrabold script-handletter text-purple-950">
+                                            შენ მოიგე უამრავი სიყვარული და ბედნიერება! 💜✨
+                                        </p>
+                                        <canvas id="scratchCanvasPreview" width="360" height="144" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
+                                    </div>
+                                    <button type="button" onclick="initScratchCard('scratchCanvasPreview')" class="mt-3 px-4 py-1.5 rounded-full bg-purple-800 hover:bg-purple-700 text-xs font-bold text-purple-100 transition">
+                                        🔄 ხელახლა გადაფარება
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- GAME 3: BIRTHDAY TRUTH OR DARE -->
+                            <div id="gameConfigTruth" class="hidden space-y-4">
+                                <div class="bg-[#120726]/85 rounded-2xl p-4 border border-purple-500/30 space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-extrabold text-purple-200 mb-1">💬 „სიმართლე“ — შეკითხვა სოფისთვის:</label>
+                                        <input type="text" id="truthQuestionInput" value="რა იყო ყველაზე დაუვიწყარი და სასაცილო მომენტი ჩვენს ჯგუფთან ერთად? 😄" class="w-full rounded-xl border border-purple-400/30 px-3 py-2 text-xs sm:text-sm font-semibold bg-[#220e46] text-purple-50">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-extrabold text-fuchsia-200 mb-1">🔥 „გამოწვევა“ — მხიარული დავალება სოფისთვის:</label>
+                                        <input type="text" id="dareTaskInput" value="ჩაიფიქრე ყველაზე დიდი სურვილი, გადაიღე სადღესასწაულო სელფი და ჩააგდე ჯგუფში! 📸👑" class="w-full rounded-xl border border-purple-400/30 px-3 py-2 text-xs sm:text-sm font-semibold bg-[#220e46] text-purple-50">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 RIGHT COLUMN (5 cols): SENDER FORM
+                 ========================================== -->
+            <div class="lg:col-span-5 space-y-4">
+
+                <!-- SENDER NAME & SEND TO SOFI -->
+                <div class="lavender-glass rounded-3xl p-4 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold font-geo-mtavruli text-purple-100">
+                            ✉️ გაგზავნა სოფისთან
+                        </h3>
+                        <button id="incognitoBtn" type="button" onclick="toggleIncognito()" class="px-2.5 py-1 rounded-xl bg-[#241047] hover:bg-purple-800 text-purple-100 border border-purple-400/30 text-[11px] font-bold transition">
+                            <span id="incognitoBtnText">🎭 ინკოგნიტო</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="senderNameInput" class="block text-[11px] font-bold text-purple-200 mb-1">შენი სახელი (ჩაჯდება „ჯგუფელისგან“-ის ნაცვლად):</label>
+                        <input id="senderNameInput" type="text" oninput="updateSignature(this.value)" placeholder="სახელი" class="w-full rounded-xl border border-purple-400/35 px-3 py-2 text-xs sm:text-sm font-semibold bg-[#120726]/90 text-purple-50 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                    </div>
+
+                    <button type="button" id="sendCardSubmitBtn" onclick="prepareAndSendCard()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-fuchsia-950/50 transition transform hover:scale-[1.01]">
+                        💜 მისალოცი ბარათის გაგზავნა სოფისთან
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SOFI'S RECIPIENT EXPERIENCE VIEW (LIVE PREVIEW)
+             ========================================== -->
+        <div id="sofiRecipientView" class="hidden max-w-5xl mx-auto space-y-8 pb-12">
+            <!-- Recipient Open Envelope / Fireworks Trigger Button -->
+            <div class="flex flex-col items-center justify-center text-center pt-2">
+                <button id="sofiOpenCelebrationBtn" type="button" onclick="openSofiCelebrationEnvelope()" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-fuchsia-600 via-purple-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 text-white font-extrabold text-sm sm:text-base shadow-2xl shadow-fuchsia-900/60 border-2 border-purple-200/60 transform hover:scale-105 transition flex items-center gap-2.5">
+                    <span class="text-xl">🎁</span>
+                    <span>გახსენი საჩუქარი და გაუშვი ფოიერვერკი!</span>
+                </button>
+            </div>
+
+            <!-- Greeting Card + Drawing Sheet Showcase -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="lavender-glass rounded-[2rem] p-4 shadow-2xl border border-purple-400/40 flex flex-col items-center">
+                    <h3 class="text-sm font-extrabold font-geo-mtavruli text-fuchsia-200 mb-3">💌 მისალოცი ბარათი</h3>
+                    <img id="sofiViewCardImg" src="" alt="სოფის ბარათი" class="w-full max-w-[380px] rounded-2xl shadow-xl border border-purple-400/30 object-contain">
+                </div>
+
+                <div class="lavender-glass rounded-[2rem] p-4 shadow-2xl border border-purple-400/40 flex flex-col items-center">
+                    <h3 class="text-sm font-extrabold font-geo-mtavruli text-fuchsia-200 mb-3">🎨 საჩუქრად დახატული ნახატი</h3>
+                    <img id="sofiViewDrawingImg" src="" alt="სოფის ნახატი" class="w-full max-w-[380px] rounded-2xl shadow-xl border border-purple-400/30 object-contain">
+                </div>
+            </div>
+
+            <!-- Interactive Party Game Box for Sofi (Shown Only if Included) -->
+            <div id="sofiGameSectionCard" class="lavender-glass rounded-[2rem] p-6 shadow-2xl border-2 border-fuchsia-400/40">
+                <h3 id="sofiGameTitle" class="text-lg sm:text-xl font-extrabold font-geo-mtavruli text-center text-white mb-5">
+                    🎡 სურვილების ბედის ბორბალი
+                </h3>
+
+                <!-- Sofi Playable Wheel (Dotted Dice Duel Gate) -->
+                <div id="sofiPlayWheelBox" class="flex flex-col items-center">
+                    <div id="sofiDiceDuelCard" class="w-full max-w-md bg-purple-900/60 border border-fuchsia-400/45 rounded-2xl p-4 mb-5 text-center space-y-3">
+                        <p class="text-xs sm:text-sm font-extrabold text-fuchsia-200">
+                            🎲 ბედის ბორბლის გასახსნელად დააჭირე შენს კამათელს!
+                        </p>
+                        <div class="flex items-center justify-center gap-6">
+                            <div class="flex flex-col items-center">
+                                <span class="text-[11px] text-purple-200 mb-1.5">გამგზავნი</span>
+                                <div id="sofiViewSenderDie" class="dotted-die pointer-events-none scale-90">
+                                    <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
+                                    <span class="die-pip"></span><span class="die-pip on"></span><span class="die-pip"></span>
+                                    <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
+                                </div>
+                            </div>
+                            <span class="text-lg font-extrabold text-fuchsia-300">VS</span>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[11px] text-purple-200 mb-1.5">სოფი (დააჭირე)</span>
+                                <button id="sofiRollDiceBtn" type="button" onclick="rollRecipientDice()" class="dotted-die" title="დააჭირე კამათელს გასაგორებლად">
+                                    <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
+                                    <span class="die-pip"></span><span class="die-pip on"></span><span class="die-pip"></span>
+                                    <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <p id="sofiDiceDuelResultText" class="text-xs sm:text-sm font-extrabold text-amber-200 min-h-[20px]"></p>
+                    </div>
+
+                    <div id="sofiWheelUnlockedArea" class="hidden flex-col items-center">
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                            <div class="absolute -top-3 z-20 text-2xl">🔻</div>
+                            <canvas id="sofiWheelCanvas" width="280" height="280" class="w-full h-full rounded-full shadow-2xl border-4 border-purple-300"></canvas>
+                        </div>
+                        <button type="button" onclick="spinFortuneWheel('sofiWheelCanvas', 'sofiWheelOutcome')" class="mt-5 px-7 py-3 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-500 hover:from-fuchsia-600 hover:to-purple-600 text-white font-extrabold text-sm sm:text-base shadow-xl transform hover:scale-105 transition">
+                            🎡 დაატრიალე ბორბალი!
+                        </button>
+                        <p id="sofiWheelOutcome" class="mt-3 text-base sm:text-lg font-extrabold text-fuchsia-200 text-center min-h-[28px]"></p>
+                    </div>
+                </div>
+
+                <!-- Sofi Playable Scratch Card -->
+                <div id="sofiPlayScratchBox" class="hidden flex-col items-center">
+                    <div class="relative w-full max-w-md h-40 rounded-2xl overflow-hidden border-2 border-purple-300 bg-gradient-to-r from-purple-100 via-fuchsia-100 to-indigo-100 flex items-center justify-center p-5 text-center shadow-inner">
+                        <p id="sofiScratchSecretText" class="text-base sm:text-lg font-extrabold font-geo-serif text-purple-950"></p>
+                        <canvas id="sofiScratchCanvas" width="420" height="160" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sofi Playable Truth or Dare -->
+                <div id="sofiPlayTruthBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                    <div onclick="revealTruthOrDare('truth')" class="cursor-pointer rounded-2xl p-5 bg-purple-900/70 hover:bg-purple-800/80 border border-purple-400/50 text-center transition transform hover:scale-[1.02]">
+                        <div class="text-3xl mb-2">💬</div>
+                        <h4 class="font-extrabold font-geo-mtavruli text-base text-purple-100 mb-2">სიმართლე</h4>
+                        <p id="sofiTruthRevealText" class="text-xs sm:text-sm text-purple-200">დააკლიკე შეკითხვის გასახსნელად ✨</p>
+                    </div>
+                    <div onclick="revealTruthOrDare('dare')" class="cursor-pointer rounded-2xl p-5 bg-fuchsia-900/70 hover:bg-fuchsia-800/80 border border-fuchsia-400/50 text-center transition transform hover:scale-[1.02]">
+                        <div class="text-3xl mb-2">🔥</div>
+                        <h4 class="font-extrabold font-geo-mtavruli text-base text-fuchsia-100 mb-2">გამოწვევა</h4>
+                        <p id="sofiDareRevealText" class="text-xs sm:text-sm text-fuchsia-200">დააკლიკე დავალების გასახსნელად ✨</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         FINAL EXPORT & EMAIL MODAL
+         ========================================== -->
+    <div id="sendModal" class="hidden fixed inset-0 z-50 bg-[#070311]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#160830] text-purple-50 rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-purple-400/45 relative my-8">
+            <button onclick="closeSendModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-purple-900/80 hover:bg-purple-800 flex items-center justify-center text-purple-100 font-bold transition">
+                ✕
+            </button>
+
+            <div class="text-center mb-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-purple-600 to-fuchsia-500 text-3xl text-white mb-2 shadow-lg">
+                    💜
+                </div>
+                <h2 id="sendModalTitle" class="text-xl sm:text-2xl font-extrabold font-geo-mtavruli text-white">
+                    მისალოცი ბარათი სოფისთან გაიგზავნა!
+                </h2>
+                <p id="sendModalSubtitle" class="text-xs sm:text-sm text-purple-200/85 mt-1">
+                    სოფის მეილზე გაიგზავნა ბარათი, ნახატი და სოფის ხედის ინტერაქტიული ბმული 💜
+                </p>
+            </div>
+
+            <div class="bg-[#0d041d]/90 rounded-2xl p-3 border border-purple-500/35 mb-5 flex flex-col items-center">
+                <img id="finalCardPreviewImg" src="" alt="სოფის ბარათი" class="max-h-72 rounded-xl shadow-lg object-contain">
+                <p id="modalSenderSummary" class="text-xs text-purple-200 mt-2.5 font-bold"></p>
+                <a id="sofiShareableLinkBox" href="#" target="_blank" class="hidden mt-2 text-[11px] font-bold text-fuchsia-300 underline break-all text-center"></a>
+            </div>
+
+            <div class="bg-[#0d041d]/90 rounded-2xl p-3 border border-purple-500/35 mb-5 flex flex-col items-center">
+                <img id="finalCardPreviewImg" src="" alt="სოფის ბარათი" class="max-h-72 rounded-xl shadow-lg object-contain">
+                <p id="modalSenderSummary" class="text-xs text-purple-200 mt-2.5 font-bold"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button onclick="downloadFinalCard()" class="py-3 px-3 rounded-2xl bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-400/30 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shadow-sm">
+                    <span>📥</span>
+                    <span>ჩამოტვირთვა (PNG)</span>
+                </button>
+                <button onclick="copyCardImageToClipboard()" class="py-3 px-3 rounded-2xl bg-fuchsia-900/70 hover:bg-fuchsia-800 text-fuchsia-100 border border-fuchsia-400/30 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shadow-sm">
+                    <span>📋</span>
+                    <span>სურათის კოპირება</span>
+                </button>
+                <a id="gmailComposeBtn" href="#" target="_blank" onclick="fireLavenderFireworks()" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md transition">
+                    <span>✉️</span>
+                    <span>Gmail-ში გახსნა</span>
+                </a>
+            </div>
+            <div class="mt-3 text-center">
+                <a id="mailtoFallbackBtn" href="#" class="text-xs font-bold text-purple-300 hover:text-fuchsia-200 underline">
+                    ან გახსენი სტანდარტული მეილ-აპლიკაცია (Mailto)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div id="toastMessage" class="bg-purple-950/95 text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-2xl border border-purple-400/30">
+            შეტყობინება
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. STATE & TEMPLATES
+        // ==========================================
+        let currentScene = 'tbilisi';
+        let currentOrnamentStyle = 'vine';
+        let currentActivePage = 'card';
+        let currentGameType = 'wheel';
+        let includeGameInCard = true;
+        let isIncognito = false;
+        let isPreviewMode = false;
+        let senderDiceRoll = null;
+        let recipientDiceRoll = null;
+        let selectedCardDesignId = 'tbilisi-night';
+
+        const cardDesignPresets = [
+            {
+                id: 'tbilisi-night',
+                label: 'მთაწმინდის ღამე',
+                scene: 'tbilisi',
+                skyTop: '#09041a',
+                skyMid: '#1d0b44',
+                skyBot: '#361366',
+                tint: 'rgba(30, 27, 75, 0.20)',
+                swatch: 'linear-gradient(135deg, #09041a, #361366)'
+            },
+            {
+                id: 'lavender-aurora',
+                label: 'იასამნის ზღაპარი',
+                scene: 'aurora',
+                skyTop: '#2e1065',
+                skyMid: '#6b21a8',
+                skyBot: '#a21caf',
+                tint: 'rgba(112, 26, 117, 0.26)',
+                swatch: 'linear-gradient(135deg, #2e1065, #a21caf)'
+            },
+            {
+                id: 'winter-palace',
+                label: 'ზამთრის ცისფერი',
+                scene: 'winter',
+                skyTop: '#0c4a6e',
+                skyMid: '#1e3a8a',
+                skyBot: '#312e81',
+                tint: 'rgba(12, 74, 110, 0.25)',
+                swatch: 'linear-gradient(135deg, #0c4a6e, #312e81)'
+            },
+            {
+                id: 'velvet-rose',
+                label: 'ვარდისფერი ხავერდი',
+                scene: 'celebration',
+                skyTop: '#4c0519',
+                skyMid: '#831843',
+                skyBot: '#701a75',
+                tint: 'rgba(131, 24, 67, 0.24)',
+                swatch: 'linear-gradient(135deg, #4c0519, #701a75)'
+            },
+            {
+                id: 'emerald-pine',
+                label: 'ნაძვების ტყე',
+                scene: 'forest',
+                skyTop: '#022c22',
+                skyMid: '#064e3b',
+                skyBot: '#1e1b4b',
+                tint: 'rgba(6, 78, 59, 0.24)',
+                swatch: 'linear-gradient(135deg, #022c22, #1e1b4b)'
+            },
+            {
+                id: 'royal-gold',
+                label: 'სამეფო ოქროსფერი',
+                scene: 'stars',
+                skyTop: '#1e1b4b',
+                skyMid: '#4c1d95',
+                skyBot: '#78350f',
+                tint: 'rgba(76, 29, 149, 0.22)',
+                swatch: 'linear-gradient(135deg, #1e1b4b, #78350f)'
+            }
+        ];
+
+        const messageTemplates = [
+            "ჩვენო საყვარელო სოფი, გილოცავ დაბადების დღეს! მთაწმინდის ზამთრის ფერწერის სითბოსა და სიმშვიდეში გისურვებ ბედნიერებას, სიყვარულს და ყველა სურვილის ასრულებას! 💜✨",
+            "სოფი, გილოცავ დაბადების დღეს! 🥳 სულ ასეთი კაშკაშა, მხიარული, ენერგიული და გამორჩეული ყოფილიყი! ბევრი სიხარული, ტკბილი წუთები და ულევი პოზიტივი შენსკენ! 💜",
+            "ძვირფასო სოფი, დაე, შენი ყოველი დღე ზღაპარივით ლამაზი, მუსიკასავით ჰარმონიული და სიყვარულით სავსე ყოფილიყოს. გისურვებ ბედნიერებას და იმ სინათლეს, რომელსაც გარშემომყოფებს ჩუქნი! ✨💜",
+            "ჩვენი ჯგუფის დედოფალს — სოფის, ვულოცავ დაბადების დღეს! 👑 იბრწყინე, იცინე და აისრულე ყველა ყველაზე სანუკვარი სურვილი! ძალიან გვიყვარხარ! 💜"
+        ];
+        const messageLabels = [
+            "მილოცვა 1 / 4 — თბილი და ზამთრული",
+            "მილოცვა 2 / 4 — მხიარული და ენერგიული",
+            "მილოცვა 3 / 4 — გულწრფელი და ნაზი",
+            "მილოცვა 4 / 4 — სადღესასწაულო"
+        ];
+        let currentMessageIndex = 0;
+
+        // Embedded Sofi recipient email (not exposed as a visible input field to senders)
+        const SOFI_RECIPIENT_EMAIL = "sofiamaisuradze13@gmail.com";
+
+        const illustratedStickers = [
+            {
+                id: 'teddy',
+                label: 'დათუნია',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="30" cy="26" r="11" fill="#b45309" stroke="#fef3c7" stroke-width="2"/><circle cx="70" cy="26" r="11" fill="#b45309" stroke="#fef3c7" stroke-width="2"/><circle cx="30" cy="26" r="5" fill="#fde68a"/><circle cx="70" cy="26" r="5" fill="#fde68a"/><circle cx="50" cy="42" r="22" fill="#d97706" stroke="#fef3c7" stroke-width="2"/><ellipse cx="50" cy="72" rx="24" ry="20" fill="#d97706" stroke="#fef3c7" stroke-width="2"/><ellipse cx="50" cy="46" rx="10" ry="8" fill="#fef3c7"/><circle cx="50" cy="43" r="3.5" fill="#451a03"/><circle cx="42" cy="37" r="2.5" fill="#1c1917"/><circle cx="58" cy="37" r="2.5" fill="#1c1917"/><path d="M40 58 L50 66 L60 58 L50 52 Z" fill="#e879f9" stroke="#fff" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'cake',
+                label: 'ტორტი',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="18" y="54" width="64" height="30" rx="8" fill="#a855f7" stroke="#fff" stroke-width="2"/><rect x="26" y="34" width="48" height="22" rx="7" fill="#c084fc" stroke="#fff" stroke-width="2"/><path d="M18 58 Q28 66 38 58 Q48 66 58 58 Q68 66 82 58" fill="none" stroke="#f5d0fe" stroke-width="4" stroke-linecap="round"/><rect x="47" y="18" width="6" height="16" rx="2" fill="#fde047"/><path d="M50 8 C55 13 54 18 50 18 C46 18 45 13 50 8 Z" fill="#f472b6"/></svg>`
+            },
+            {
+                id: 'gift',
+                label: 'საჩუქარი',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="20" y="42" width="60" height="44" rx="8" fill="#9333ea" stroke="#fff" stroke-width="2"/><rect x="16" y="30" width="68" height="14" rx="5" fill="#a855f7" stroke="#fff" stroke-width="2"/><rect x="44" y="30" width="12" height="56" fill="#fde047"/><rect x="20" y="58" width="60" height="10" fill="#fde047"/><path d="M50 30 C34 12 22 24 38 30 Z" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/><path d="M50 30 C66 12 78 24 62 30 Z" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'heart',
+                label: 'გული',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M50 86 C20 66 10 46 14 30 C18 16 36 14 50 28 C64 14 82 16 86 30 C90 46 80 66 50 86 Z" fill="#f43f5e" stroke="#fff" stroke-width="2.5"/><path d="M28 28 Q34 22 40 28" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/></svg>`
+            },
+            {
+                id: 'purple-heart',
+                label: 'იასამნის გული',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M50 86 C20 66 10 46 14 30 C18 16 36 14 50 28 C64 14 82 16 86 30 C90 46 80 66 50 86 Z" fill="#a855f7" stroke="#fff" stroke-width="2.5"/><path d="M28 28 Q34 22 40 28" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/></svg>`
+            },
+            {
+                id: 'balloons',
+                label: 'ბუშტები',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M36 56 Q32 76 42 92" stroke="#e9d5ff" stroke-width="2" fill="none"/><path d="M64 52 Q68 74 56 92" stroke="#e9d5ff" stroke-width="2" fill="none"/><ellipse cx="36" cy="36" rx="20" ry="24" fill="#a855f7" stroke="#fff" stroke-width="2"/><ellipse cx="64" cy="32" rx="19" ry="23" fill="#e879f9" stroke="#fff" stroke-width="2"/><ellipse cx="30" cy="28" rx="4" ry="7" fill="#fff" opacity="0.5" transform="rotate(-20 30 28)"/><ellipse cx="58" cy="24" rx="4" ry="7" fill="#fff" opacity="0.5" transform="rotate(-20 58 24)"/></svg>`
+            },
+            {
+                id: 'crown',
+                label: 'გვირგვინი',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M16 74 L12 32 L34 50 L50 22 L66 50 L88 32 L84 74 Z" fill="#facc15" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="70" width="68" height="10" rx="4" fill="#eab308" stroke="#fff" stroke-width="2"/><circle cx="12" cy="28" r="5" fill="#e879f9"/><circle cx="50" cy="18" r="6" fill="#f43f5e"/><circle cx="88" cy="28" r="5" fill="#e879f9"/></svg>`
+            },
+            {
+                id: 'cupcake',
+                label: 'კექსი',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="28,54 72,54 64,86 36,86" fill="#f472b6" stroke="#fff" stroke-width="2"/><path d="M22 54 C20 38, 36 34, 42 36 C44 24, 58 24, 60 36 C68 34, 80 40, 78 54 Z" fill="#fef3c7" stroke="#fff" stroke-width="2"/><circle cx="50" cy="20" r="6" fill="#e11d48" stroke="#fff" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'bouquet',
+                label: 'ყვავილები',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="34,52 66,52 54,88 46,88" fill="#c084fc" stroke="#fff" stroke-width="2"/><circle cx="38" cy="38" r="11" fill="#f472b6"/><circle cx="62" cy="38" r="11" fill="#e879f9"/><circle cx="50" cy="28" r="12" fill="#fde047"/><circle cx="50" cy="44" r="10" fill="#fb7185"/></svg>`
+            },
+            {
+                id: 'star',
+                label: 'ვარსკვლავი',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="50,10 61,36 90,38 68,57 75,85 50,70 25,85 32,57 10,38 39,36" fill="#fde047" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 'tree',
+                label: 'ნაძვის ხე',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="43" y="76" width="14" height="14" rx="3" fill="#78350f"/><polygon points="50,12 22,44 78,44" fill="#10b981" stroke="#ecfdf5" stroke-width="1.5"/><polygon points="50,28 16,62 84,62" fill="#059669" stroke="#ecfdf5" stroke-width="1.5"/><polygon points="50,44 12,80 88,80" fill="#047857" stroke="#ecfdf5" stroke-width="1.5"/><polygon points="50,4 53,12 61,12 55,17 57,25 50,20 43,25 45,17 39,12 47,12" fill="#fde047"/></svg>`
+            },
+            {
+                id: 'firework',
+                label: 'ფოიერვერკი',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><g stroke-linecap="round" stroke-width="3.5"><line x1="50" y1="50" x2="50" y2="12" stroke="#e879f9"/><line x1="50" y1="50" x2="50" y2="88" stroke="#c084fc"/><line x1="50" y1="50" x2="12" y2="50" stroke="#38bdf8"/><line x1="50" y1="50" x2="88" y2="50" stroke="#fde047"/><line x1="50" y1="50" x2="22" y2="22" stroke="#f472b6"/><line x1="50" y1="50" x2="78" y2="78" stroke="#f472b6"/></g><circle cx="50" cy="50" r="8" fill="#fff"/></svg>`
+            }
+        ];
+
+        // ==========================================
+        // 3. INITIALIZATION, SNOW + SWEETS & VECTOR SLEIGH WITH GREETING BUBBLES
+        // ==========================================
+        let currentCardMood = 'classic';
+        let currentFontClass = 'script-calligraphy';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            spawnAmbientSnowAndSweets();
+            startVectorSleighLoop();
+            populateCardDesignMatrix();
+            renderIllustratedScene('tbilisi-night');
+            renderOrnamentFrame('vine');
+            populateStickerGrids();
+            initDrawingCanvas();
+            drawFortuneWheel('fortuneWheelCanvas');
+            renderDottedDieFace('senderDottedDie', 5);
+            initScratchCard('scratchCanvasPreview');
+
+            addStickerToLayer('crown', 'cardStickersLayer', 76, 14, 44);
+            addStickerToLayer('cake', 'cardStickersLayer', 6, 74, 46);
+            deselectStickers();
+
+            // Check if opened via Sofi's interactive recipient link (?sofi_gift=1&data=...)
+            loadRecipientGiftFromUrl();
+        });
+
+        window.addEventListener('resize', () => {
+            renderIllustratedScene(selectedCardDesignId);
+        });
+
+        window.addEventListener('resize', () => {
+            renderIllustratedScene(currentScene);
+        });
+
+        function spawnAmbientSnowAndSweets() {
+            const container = document.getElementById('ambientSnowLayer');
+            if (!container) return;
+            const items = ['❄️', '🍬', '🍭', '🍫', '❅', '🧁', '🍩', '✦'];
+            for (let i = 0; i < 28; i++) {
+                const el = document.createElement('div');
+                el.className = 'ambient-snowflake text-purple-200/90';
+                el.style.fontSize = (13 + Math.random() * 13) + 'px';
+                el.textContent = items[i % items.length];
+                el.style.left = (Math.random() * 98) + 'vw';
+                el.style.animationDuration = (10 + Math.random() * 13) + 's';
+                el.style.animationDelay = (-Math.random() * 15) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        function startVectorSleighLoop() {
+            const sky = document.getElementById('santaSkyLayer');
+            if (!sky) return;
+
+            const speechSequence = [
+                'ჰოუ ჰოუ',
+                'მე გუგა ვარ',
+                'დააჭირე სათამაშოებს',
+                'მიიღე კლოდზე წვდომა'
+            ];
+
+            function buildReindeerSvg(offsetX, offsetY, isLeader = false, stridePhase = 0) {
+                const frontLegAngle = stridePhase % 2 === 0 ? -18 : 16;
+                const backLegAngle = stridePhase % 2 === 0 ? 18 : -16;
+                return `
+                    <g transform="translate(${offsetX}, ${offsetY})">
+                        <!-- Back Legs (Shaded) -->
+                        <g transform="translate(10, 23) rotate(${backLegAngle})">
+                            <path d="M0 0 L-3 9 L-1 15" stroke="#5c2808" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                            <circle cx="-1" cy="15.5" r="1.3" fill="#1c1917"/>
+                        </g>
+                        <g transform="translate(23, 23) rotate(${frontLegAngle})">
+                            <path d="M0 0 L3 8 L6 14" stroke="#5c2808" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                            <circle cx="6" cy="14.5" r="1.3" fill="#1c1917"/>
+                        </g>
+
+                        <!-- Tail -->
+                        <path d="M4 16 Q0 13 2 10 Q5 12 6 15 Z" fill="#fef3c7"/>
+
+                        <!-- Sculpted Body with Gradient -->
+                        <path d="M5 17 C5 11, 14 10, 24 12 C28 13, 30 16, 28 21 C25 25, 11 25, 6 21 Z" fill="url(#reindeerBodyGrad)" stroke="#78350f" stroke-width="0.9"/>
+                        <!-- Cream Belly Highlight -->
+                        <path d="M9 22 Q17 24.5 24 21.5" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+                        <!-- Festive Collar with Golden Bell -->
+                        <path d="M23 11.5 Q26 15.5 24.5 20.5" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <circle cx="26.2" cy="18.2" r="2" fill="#facc15" stroke="#854d0e" stroke-width="0.6"/>
+
+                        <!-- Neck & Head -->
+                        <path d="M23 13 L28 6 L35 7.5 C37 8.5, 37 11.5, 34 12.5 L27 15 Z" fill="url(#reindeerBodyGrad)" stroke="#78350f" stroke-width="0.8"/>
+                        <!-- Ear -->
+                        <path d="M27.5 6.5 L25 3.5 L29 5.5 Z" fill="#9a3412"/>
+
+                        <!-- Detailed Branching Antlers -->
+                        <path d="M29 6 C28 2, 26 0, 24 -2 M27.5 3 L24.5 2 M28.5 1.5 L30.5 -1 M31 6.5 C32 2.5, 34 0.5, 36 -1.5 M32.5 3 L35.5 2.5" stroke="#fef3c7" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+                        <!-- Eye & Nose (Glowing Red for Leader) -->
+                        <circle cx="32.2" cy="8.8" r="1.2" fill="#0f172a"/>
+                        <circle cx="32.5" cy="8.4" r="0.4" fill="#ffffff"/>
+                        ${isLeader
+                            ? `<circle cx="36.5" cy="10.2" r="3.4" fill="#ef4444" opacity="0.35"/>
+                               <circle cx="36.5" cy="10.2" r="2.2" fill="#dc2626" stroke="#fecaca" stroke-width="0.6"/>
+                               <circle cx="36" cy="9.6" r="0.7" fill="#ffffff"/>`
+                            : `<circle cx="36.2" cy="10.2" r="1.5" fill="#1c1917"/>`
+                        }
+
+                        <!-- Front Legs (Foreground) -->
+                        <g transform="translate(12, 23) rotate(${-backLegAngle})">
+                            <path d="M0 0 L-2 9 L0 15.5" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <circle cx="0" cy="16" r="1.4" fill="#1c1917"/>
+                        </g>
+                        <g transform="translate(24, 22) rotate(${-frontLegAngle})">
+                            <path d="M0 0 L4 8 L8 13.5" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <circle cx="8" cy="14" r="1.4" fill="#1c1917"/>
+                        </g>
+                    </g>
+                `;
+            }
+
+            function launchVectorSleighRun() {
+                const sleigh = document.createElement('div');
+                sleigh.className = 'fixed pointer-events-auto cursor-pointer select-none z-40';
+                const topPx = 160 + Math.random() * 55;
+                sleigh.style.top = topPx + 'px';
+                sleigh.style.left = '-410px';
+                sleigh.style.width = '390px';
+                sleigh.style.height = '104px';
+                sleigh.title = 'დააჭირე, რომ გადმოყაროს ლათამაშოები!';
+
+                let phraseIndex = 0;
+
+                sleigh.innerHTML = `
+                    <div id="sleighSpeechBubble" class="sleigh-callout">${speechSequence[0]}</div>
+                    <svg viewBox="0 0 420 112" class="w-full h-full overflow-visible" style="filter: drop-shadow(0 12px 22px rgba(10, 5, 28, 0.72));">
+                        <defs>
+                            <linearGradient id="sleighRedGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="55%" stop-color="#b91c1c"/>
+                                <stop offset="100%" stop-color="#7f1d1d"/>
+                            </linearGradient>
+                            <linearGradient id="goldRunnerGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#fef08a"/>
+                            </linearGradient>
+                            <linearGradient id="santaCoatGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#dc2626"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </linearGradient>
+                            <linearGradient id="reindeerBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#c2410c"/>
+                                <stop offset="65%" stop-color="#9a3412"/>
+                                <stop offset="100%" stop-color="#7c2d12"/>
+                            </linearGradient>
+                            <radialGradient id="sackGrad" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#9333ea"/>
+                                <stop offset="100%" stop-color="#4c1d95"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Golden Magic Stardust Trail Behind Sleigh -->
+                        <g opacity="0.85">
+                            <circle cx="6" cy="64" r="2.2" fill="#fde047"/>
+                            <circle cx="14" cy="56" r="1.6" fill="#f0abfc"/>
+                            <circle cx="2" cy="52" r="1.8" fill="#ffffff"/>
+                            <circle cx="18" cy="68" r="2" fill="#fde047"/>
+                        </g>
+
+                        <!-- Detailed Santa & Ornate Sleigh -->
+                        <g transform="translate(14, 18)">
+                            <!-- Overflowing Velvet Toy Sack -->
+                            <path d="M16 36 C10 22, 16 10, 29 10 C41 10, 47 21, 43 36 Z" fill="url(#sackGrad)" stroke="#e9d5ff" stroke-width="1.2"/>
+                            <!-- Peeking Gifts & Candy Cane in Sack -->
+                            <rect x="20" y="5" width="9" height="9" rx="1.5" fill="#f43f5e" stroke="#fde047" stroke-width="1" transform="rotate(-14 20 5)"/>
+                            <rect x="30" y="4" width="9" height="9" rx="1.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1" transform="rotate(12 30 4)"/>
+                            <path d="M24 12 L34 12" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Santa Claus (Realistic Proportions, Fur Trim, Flowing Beard, Hat & Mitten) -->
+                            <g transform="translate(43, 4)">
+                                <!-- Torso in Fur-Trimmed Red Coat -->
+                                <path d="M3 28 C3 17, 23 17, 24 28 L25 36 L2 36 Z" fill="url(#santaCoatGrad)" stroke="#7f1d1d" stroke-width="0.9"/>
+                                <!-- Center White Fur Trim & Black Belt with Gold Buckle -->
+                                <rect x="12" y="19" width="3.5" height="16" rx="1.5" fill="#f8fafc"/>
+                                <rect x="2.5" y="28" width="22" height="3.5" fill="#1e1b4b"/>
+                                <rect x="11" y="27.2" width="5.5" height="5" rx="1" fill="none" stroke="#facc15" stroke-width="1.4"/>
+
+                                <!-- Raised Waving Arm & White Fur Cuff + Mitten -->
+                                <path d="M19 20 Q27 14 31 9" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                                <circle cx="29.5" cy="11" r="2.8" fill="#f8fafc"/>
+                                <circle cx="32" cy="8" r="3" fill="#b91c1c"/>
+
+                                <!-- Forward Arm Holding Reins -->
+                                <path d="M21 23 Q28 24 33 22" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                                <circle cx="33.5" cy="22" r="2.6" fill="#f8fafc"/>
+
+                                <!-- Warm Rosy Face, Nose, Eyes & Smile -->
+                                <circle cx="14" cy="12" r="6.8" fill="#fed7aa" stroke="#fdba74" stroke-width="0.6"/>
+                                <circle cx="17.2" cy="12.2" r="1.5" fill="#fb7185"/>
+                                <circle cx="16.2" cy="10.2" r="1" fill="#1e293b"/>
+                                <path d="M12 9 Q15.5 8 18 9.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+                                <!-- Lush Flowing White Beard & Mustache -->
+                                <path d="M8 13 C6 20, 10 27, 16 27 C21 27, 23 20, 20 13 C18 15, 11 15, 8 13 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7"/>
+                                <path d="M11 13.5 Q14.5 12 18 14 Q20 15.5 17 16 Q14.5 14.8 11 16 Q9 15 11 13.5 Z" fill="#f8fafc"/>
+
+                                <!-- Classic Red Santa Hat with Fur Band & Pom-Pom -->
+                                <path d="M7 8 C8 1, 18 0, 21 6 C18 4, 12 5, 7 8 Z" fill="#dc2626"/>
+                                <path d="M19 3 Q24 5 23 10" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                <circle cx="23.2" cy="10.5" r="2.6" fill="#ffffff"/>
+                                <rect x="6.5" y="6.8" width="14.5" height="3.4" rx="1.7" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Ornate Carved Sleigh Body -->
+                            <path d="M6 26 C12 26, 16 36, 32 36 L68 36 C76 36, 80 28, 86 28 C89 28, 90 32, 86 38 L78 52 L16 52 C9 52, 4 42, 6 26 Z" fill="url(#sleighRedGrad)" stroke="#fde047" stroke-width="1.6"/>
+                            <!-- Gold Filigree Scrollwork on Sleigh Side -->
+                            <path d="M16 44 Q32 39 48 44 T74 43" stroke="#fde047" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                            <circle cx="46" cy="44" r="2.2" fill="#fef08a"/>
+
+                            <!-- Sleigh Struts & Curved Golden Runners -->
+                            <line x1="24" y1="52" x2="22" y2="62" stroke="#f59e0b" stroke-width="2.6"/>
+                            <line x1="48" y1="52" x2="48" y2="62" stroke="#f59e0b" stroke-width="2.6"/>
+                            <line x1="70" y1="52" x2="72" y2="62" stroke="#f59e0b" stroke-width="2.6"/>
+                            <path d="M4 62 L84 62 C96 62, 102 54, 100 47 C99 44, 94 45, 95 49" fill="none" stroke="url(#goldRunnerGrad)" stroke-width="3.6" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Dual Leather & Gold Reins -->
+                        <path d="M90 44 Q195 54 345 34" stroke="#fde68a" stroke-width="1.4" fill="none"/>
+                        <path d="M90 46 Q195 58 345 37" stroke="#b45309" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+
+                        <!-- Trailing Team of Detailed Galloping Reindeer + Rudolph Leader -->
+                        ${buildReindeerSvg(124, 42, false, 0)}
+                        ${buildReindeerSvg(172, 36, false, 1)}
+                        ${buildReindeerSvg(220, 30, false, 0)}
+                        ${buildReindeerSvg(268, 24, false, 1)}
+                        ${buildReindeerSvg(318, 18, true, 0)}
+                    </svg>
+                `;
+
+                const bubbleEl = sleigh.querySelector('#sleighSpeechBubble');
+                const phraseTimer = setInterval(() => {
+                    phraseIndex = (phraseIndex + 1) % speechSequence.length;
+                    if (bubbleEl) {
+                        bubbleEl.style.animation = 'none';
+                        void bubbleEl.offsetWidth;
+                        bubbleEl.textContent = speechSequence[phraseIndex];
+                        bubbleEl.style.animation = 'bubblePop 2.6s ease-in-out infinite';
+                    }
+                }, 2600);
+
+                sky.appendChild(sleigh);
+
+                const duration = 11500;
+                const startTime = performance.now();
+                let droppedCount = 0;
+                let currentX = -360;
+                let currentY = topPx;
+
+                const dropBatchFromClick = (e) => {
+                    e.stopPropagation();
+                    const rect = sleigh.getBoundingClientRect();
+                    const cx = rect.left + 65;
+                    const cy = rect.top + 48;
+                    for (let i = 0; i < 3; i++) {
+                        spawnPoppableGiftFromSanta(cx + (i - 1) * 28, cy + i * 10);
+                    }
+                    showToast('🎁 ლათამაშოები გადმოიყარა! დააჭირე მათ გასახსნელად');
+                };
+
+                sleigh.addEventListener('click', dropBatchFromClick);
+                sleigh.addEventListener('touchstart', dropBatchFromClick, { passive: true });
+
+                function stepSleigh(now) {
+                    const p = (now - startTime) / duration;
+                    currentX = -360 + p * (window.innerWidth + 430);
+                    currentY = topPx + Math.sin(p * Math.PI * 5) * 10;
+                    sleigh.style.left = currentX + 'px';
+                    sleigh.style.top = currentY + 'px';
+
+                    if (droppedCount < 3 && p > 0.2 + droppedCount * 0.25) {
+                        droppedCount++;
+                        spawnPoppableGiftFromSanta(currentX + 65, currentY + 46);
+                    }
+
+                    if (p < 1) {
+                        requestAnimationFrame(stepSleigh);
+                    } else {
+                        clearInterval(phraseTimer);
+                        sleigh.remove();
+                    }
+                }
+                requestAnimationFrame(stepSleigh);
+            }
+
+            setTimeout(launchVectorSleighRun, 650);
+            setInterval(launchVectorSleighRun, 12000);
+        }
+
+        function spawnPoppableGiftFromSanta(startX, startY) {
+            const sky = document.getElementById('santaSkyLayer');
+            if (!sky) return;
+
+            const gift = document.createElement('div');
+            gift.className = 'santa-dropped-gift pointer-events-auto text-2xl sm:text-3xl';
+            let posX = Math.max(12, Math.min(window.innerWidth - 52, startX));
+            let posY = Math.max(40, startY);
+            gift.style.left = posX + 'px';
+            gift.style.top = posY + 'px';
+            gift.textContent = Math.random() > 0.45 ? '🎁' : '🧸';
+            gift.title = 'დააჭირე, რომ გასკდეს და კამფეტები დაიყაროს!';
+
+            let popped = false;
+            const landingY = window.innerHeight - 62 - Math.random() * 24;
+            const driftVx = (Math.random() - 0.5) * 0.9;
+            let fallSpeed = 1.6 + Math.random() * 1.1;
+
+            function fallGift() {
+                if (popped || !gift.parentNode) return;
+                if (posY < landingY) {
+                    posY = Math.min(landingY, posY + fallSpeed);
+                    fallSpeed = Math.min(4.2, fallSpeed + 0.045);
+                    posX = Math.max(12, Math.min(window.innerWidth - 52, posX + driftVx));
+                    gift.style.top = posY + 'px';
+                    gift.style.left = posX + 'px';
+                    requestAnimationFrame(fallGift);
+                }
+            }
+            requestAnimationFrame(fallGift);
+
+            const popGift = (e) => {
+                e.stopPropagation();
+                if (popped) return;
+                popped = true;
+
+                const rect = gift.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                gift.remove();
+
+                const candies = ['🍬', '🍭', '🍫', '🧁', '✨', '💜'];
+                for (let i = 0; i < 9; i++) {
+                    const candy = document.createElement('div');
+                    candy.className = 'fixed pointer-events-none text-lg sm:text-xl z-40';
+                    candy.textContent = candies[i % candies.length];
+                    candy.style.left = cx + 'px';
+                    candy.style.top = cy + 'px';
+                    candy.style.transition = 'transform 0.75s cubic-bezier(0.16, 0.88, 0.32, 1), opacity 0.75s ease';
+                    document.body.appendChild(candy);
+
+                    const angle = (Math.PI * 2 * i) / 9 + (Math.random() - 0.5) * 0.4;
+                    const dist = 45 + Math.random() * 65;
+                    requestAnimationFrame(() => {
+                        candy.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist + 25}px) rotate(${(Math.random() - 0.5) * 360}deg) scale(1.15)`;
+                        candy.style.opacity = '0';
+                    });
+                    setTimeout(() => candy.remove(), 800);
+                }
+            };
+
+            gift.addEventListener('click', popGift);
+            gift.addEventListener('touchstart', popGift, { passive: true });
+            sky.appendChild(gift);
+        }
+
+        function openSofiCelebrationEnvelope() {
+            launchBottomBoxFireworksAndConfetti();
+            showToast('🎆 გილოცავ დაბადების დღეს, სოფი! 💜');
+        }
+
+        function fireLavenderFireworks() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: ['#a855f7', '#e879f9', '#fde047', '#38bdf8', '#f472b6']
+                });
+            }
+        }
+
+        function launchBottomBoxFireworksAndConfetti() {
+            fireLavenderFireworks();
+            const colors = ['#e879f9', '#c084fc', '#fde047', '#38bdf8', '#f472b6', '#4ade80'];
+            const originX = window.innerWidth / 2;
+            const originY = window.innerHeight - 50;
+
+            for (let i = 0; i < 24; i++) {
+                const sheet = document.createElement('div');
+                sheet.className = 'confetti-sheet';
+                const w = 8 + Math.random() * 8;
+                const h = 11 + Math.random() * 10;
+                sheet.style.width = w + 'px';
+                sheet.style.height = h + 'px';
+                sheet.style.left = originX + 'px';
+                sheet.style.top = originY + 'px';
+                sheet.style.backgroundColor = colors[i % colors.length];
+                sheet.style.setProperty('--dx', ((Math.random() - 0.5) * 460) + 'px');
+                sheet.style.setProperty('--dy', (-160 - Math.random() * 340) + 'px');
+                sheet.style.setProperty('--rot', ((Math.random() - 0.5) * 900) + 'deg');
+                sheet.style.setProperty('--dur', (1.1 + Math.random() * 0.65) + 's');
+                document.body.appendChild(sheet);
+                setTimeout(() => sheet.remove(), 1900);
+            }
+        }
+
+        // ==========================================
+        // 4. ILLUSTRATED CARD SCENE MATRIX & ORNAMENTS
+        // ==========================================
+        function populateCardDesignMatrix() {
+            const grid = document.getElementById('cardDesignMatrixGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            cardDesignPresets.forEach(preset => {
+                const isSelected = preset.id === selectedCardDesignId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.designId = preset.id;
+                btn.className = `design-matrix-btn rounded-2xl p-2 border transition flex flex-col items-center gap-1.5 ${
+                    isSelected
+                        ? 'border-fuchsia-400 bg-purple-900/75 shadow-md ring-2 ring-fuchsia-400/50'
+                        : 'border-purple-500/30 bg-[#14072c]/90 hover:bg-purple-900/45'
+                }`;
+                btn.innerHTML = `
+                    <div class="w-full h-11 rounded-xl border border-white/25 relative overflow-hidden" style="background: ${preset.swatch};">
+                        <span class="absolute bottom-1 right-1.5 text-[10px] opacity-85">✨</span>
+                    </div>
+                    <span class="text-[10px] font-bold text-purple-100 leading-tight text-center">${preset.label}</span>
+                `;
+                btn.onclick = () => selectCardDesignPreset(preset.id);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectCardDesignPreset(designId) {
+            selectedCardDesignId = designId;
+            renderIllustratedScene(designId);
+            document.querySelectorAll('.design-matrix-btn').forEach(b => {
+                const active = b.dataset.designId === designId;
+                b.className = `design-matrix-btn rounded-2xl p-2 border transition flex flex-col items-center gap-1.5 ${
+                    active
+                        ? 'border-fuchsia-400 bg-purple-900/75 shadow-md ring-2 ring-fuchsia-400/50'
+                        : 'border-purple-500/30 bg-[#14072c]/90 hover:bg-purple-900/45'
+                }`;
+            });
+        }
+
+        function renderIllustratedScene(designKey) {
+            const preset = cardDesignPresets.find(p => p.id === designKey) || cardDesignPresets[0];
+            currentScene = preset.id;
+            const canvas = document.getElementById('cardSceneCanvas');
+            if (!canvas) return;
+            const parent = canvas.parentElement;
+            const width = parent ? parent.clientWidth : 460;
+            const height = parent ? parent.clientHeight : 525;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.max(1, Math.floor(width * dpr));
+            canvas.height = Math.max(1, Math.floor(height * dpr));
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.save();
+            ctx.scale(dpr, dpr);
+
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+            skyGrad.addColorStop(0, preset.skyTop);
+            skyGrad.addColorStop(0.55, preset.skyMid);
+            skyGrad.addColorStop(1, preset.skyBot);
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Soft stars across sky
+            for (let s = 0; s < 26; s++) {
+                const sx = ((s * 73) % Math.max(40, Math.floor(width - 20))) + 10;
+                const sy = ((s * 41) % Math.max(40, Math.floor(height * 0.45))) + 12;
+                ctx.fillStyle = s % 2 === 0 ? 'rgba(255,255,255,0.75)' : 'rgba(253,224,71,0.7)';
+                ctx.beginPath();
+                ctx.arc(sx, sy, (s % 3 === 0 ? 1.8 : 1.1), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Mtatsminda / Winter Hills silhouette
+            ctx.fillStyle = 'rgba(13, 5, 32, 0.88)';
+            ctx.beginPath();
+            ctx.moveTo(0, height * 0.68);
+            ctx.quadraticCurveTo(width * 0.35, height * 0.36, width * 0.72, height * 0.43);
+            ctx.quadraticCurveTo(width * 0.9, height * 0.48, width, height * 0.62);
+            ctx.lineTo(width, height);
+            ctx.lineTo(0, height);
+            ctx.closePath();
+            ctx.fill();
+
+            if (preset.scene === 'tbilisi' || preset.scene === 'winter') {
+                // Glowing funicular line & station lights
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(width * 0.18, height * 0.72);
+                ctx.quadraticCurveTo(width * 0.45, height * 0.52, width * 0.72, height * 0.43);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Cozy city window lights
+                for (let i = 0; i < 34; i++) {
+                    const wx = (width * 0.08) + ((i * 53) % Math.max(60, Math.floor(width * 0.84)));
+                    const wy = (height * 0.58) + ((i * 37) % Math.max(50, Math.floor(height * 0.32)));
+                    ctx.fillStyle = i % 3 === 0 ? 'rgba(253, 224, 71, 0.85)' : 'rgba(240, 171, 252, 0.72)';
+                    ctx.fillRect(wx, wy, 4, 5);
+                }
+            } else if (preset.scene === 'forest') {
+                // Layered festive pine trees
+                const treeXs = [0.16, 0.34, 0.68, 0.85];
+                treeXs.forEach((tx, idx) => {
+                    const bx = width * tx;
+                    const by = height * (0.86 + (idx % 2) * 0.04);
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.35)';
+                    ctx.beginPath();
+                    ctx.moveTo(bx, by - 95);
+                    ctx.lineTo(bx - 34, by);
+                    ctx.lineTo(bx + 34, by);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+            }
+
+            // Fireworks burst in upper sky
+            const fx = width * 0.78;
+            const fy = height * 0.22;
+            const burstColors = ['#e879f9', '#fde047', '#38bdf8', '#c084fc', '#f472b6'];
+            for (let r = 0; r < 14; r++) {
+                const ang = (Math.PI * 2 * r) / 14;
+                const len = 18 + (r % 3) * 8;
+                ctx.strokeStyle = burstColors[r % burstColors.length];
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(fx + Math.cos(ang) * 5, fy + Math.sin(ang) * 5);
+                ctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function renderOrnamentFrame(styleKey) {
+            currentOrnamentStyle = styleKey;
+            const layer = document.getElementById('ornamentLayer');
+            if (!layer) return;
+
+            layer.innerHTML = `
+                <svg class="w-full h-full" viewBox="0 0 400 460" fill="none" preserveAspectRatio="none">
+                    <rect x="14" y="14" width="372" height="432" rx="24" stroke="currentColor" stroke-width="1.6" stroke-dasharray="${styleKey === 'vine' ? '8 5' : 'none'}" opacity="0.65"/>
+                    <path d="M14 54 C14 24, 24 14, 54 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M346 14 C376 14, 386 24, 386 54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M14 406 C14 436, 24 446, 54 446" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M346 446 C376 446, 386 436, 386 406" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+
+        function applyCardMood(mood, btnEl) {
+            currentCardMood = mood;
+            const tint = document.getElementById('cardMoodTint');
+            if (tint) {
+                tint.className = 'pointer-events-none absolute inset-0 z-[2] transition-all duration-300 ' + (
+                    mood === 'violet'
+                        ? 'bg-fuchsia-900/35'
+                        : mood === 'frost'
+                            ? 'bg-sky-900/30'
+                            : 'bg-indigo-950/20'
+                );
+            }
+            document.querySelectorAll('.mood-chip').forEach(b => {
+                b.classList.remove('bg-purple-700', 'text-white');
+                b.classList.add('bg-[#241047]', 'text-purple-200');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-[#241047]', 'text-purple-200');
+                btnEl.classList.add('bg-purple-700', 'text-white');
+            }
+        }
+
+        // ==========================================
+        // 5. MESSAGE SWITCHER, FONTS & SIGNATURE
+        // ==========================================
+        function cycleMessage(delta) {
+            currentMessageIndex = (currentMessageIndex + delta + messageTemplates.length) % messageTemplates.length;
+            const text = messageTemplates[currentMessageIndex];
+            const textarea = document.getElementById('customMessageInput');
+            const display = document.getElementById('cardMessageDisplay');
+            const counter = document.getElementById('messageSlideCounter');
+            if (textarea) textarea.value = text;
+            if (display) display.textContent = text;
+            if (counter) counter.textContent = messageLabels[currentMessageIndex];
+        }
+
+        function updateCardText(val) {
+            const display = document.getElementById('cardMessageDisplay');
+            if (display) {
+                display.textContent = val.trim() ? val : 'გილოცავ დაბადების დღეს, სოფი! 💜';
+            }
+        }
+
+        function setInstantFont(fontClass, btnEl) {
+            currentFontClass = fontClass;
+            const targets = [
+                document.getElementById('cardHeading'),
+                document.getElementById('cardMessageDisplay')
+            ];
+            targets.forEach(el => {
+                if (!el) return;
+                el.classList.remove('script-calligraphy', 'script-handletter', 'script-ornate-serif');
+                el.classList.add(fontClass);
+            });
+
+            document.querySelectorAll('.font-pill').forEach(b => {
+                b.classList.remove('bg-fuchsia-700', 'text-white', 'shadow');
+                b.classList.add('bg-[#241047]', 'text-purple-100');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-[#241047]', 'text-purple-100');
+                btnEl.classList.add('bg-fuchsia-700', 'text-white', 'shadow');
+            }
+        }
+
+        function updateSignature(nameVal) {
+            const sig = document.getElementById('cardSignatureDisplay');
+            if (!sig) return;
+            if (isIncognito) {
+                sig.textContent = 'სიყვარულით, შენი ჯგუფელისგან 💜';
+                return;
+            }
+            const clean = (nameVal || '').trim();
+            sig.textContent = clean ? `სიყვარულით, ${clean}-ისგან 💜` : 'სიყვარულით, შენი ჯგუფელისგან 💜';
+        }
+
+        function toggleIncognito() {
+            isIncognito = !isIncognito;
+            const btn = document.getElementById('incognitoBtn');
+            const textEl = document.getElementById('incognitoBtnText');
+            const nameInput = document.getElementById('senderNameInput');
+            if (isIncognito) {
+                if (btn) btn.classList.add('bg-fuchsia-700', 'text-white');
+                if (textEl) textEl.textContent = '🎭 ინკოგნიტო: ჩართულია';
+                if (nameInput) nameInput.disabled = true;
+                showToast('🎭 ინკოგნიტო რეჟიმი ჩართულია');
+            } else {
+                if (btn) btn.classList.remove('bg-fuchsia-700', 'text-white');
+                if (textEl) textEl.textContent = '🎭 ინკოგნიტო';
+                if (nameInput) nameInput.disabled = false;
+                showToast('✍️ სახელის ჩაწერა აქტიურია');
+            }
+            updateSignature(nameInput ? nameInput.value : '');
+        }
+
+        // ==========================================
+        // 6. STICKERS (SINGLE GRID FOR CARD & RICH BIRTHDAY SET FOR DRAWING)
+        // ==========================================
+        let selectedStickerEl = null;
+
+        function populateStickerGrids() {
+            const picker = document.getElementById('stickerPickerGrid');
+            const drawBar = document.getElementById('drawStickerQuickBar');
+
+            if (picker) {
+                picker.innerHTML = '';
+                illustratedStickers.forEach((st, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'aspect-square p-1.5 rounded-xl bg-[#1a0938] hover:bg-purple-800/80 border border-purple-500/25 flex items-center justify-center transition transform hover:scale-110';
+                    btn.title = st.label;
+                    btn.innerHTML = `<div class="w-7 h-7">${st.svg}</div>`;
+                    btn.onclick = (e) => {
+                        e.stopPropagation();
+                        addStickerToLayer(st.id, 'cardStickersLayer', 18 + ((idx * 17) % 62), 18 + ((idx * 19) % 58), 46);
+                    };
+                    picker.appendChild(btn);
+                });
+            }
+
+            if (drawBar) {
+                drawBar.innerHTML = '';
+                illustratedStickers.forEach((st, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'p-1.5 rounded-xl bg-[#1b0b3a] hover:bg-purple-900 border border-purple-400/30 flex flex-col items-center gap-0.5 transition transform hover:scale-105';
+                    btn.title = st.label;
+                    btn.innerHTML = `<div class="w-7 h-7">${st.svg}</div><span class="text-[9px] text-purple-200 truncate max-w-full">${st.label}</span>`;
+                    btn.onclick = (e) => {
+                        e.stopPropagation();
+                        addStickerToLayer(st.id, 'drawStickersLayer', 18 + ((idx * 15) % 60), 18 + ((idx * 13) % 56), 46);
+                    };
+                    drawBar.appendChild(btn);
+                });
+            }
+        }
+
+        function clearCardStickers() {
+            const layer = document.getElementById('cardStickersLayer');
+            if (layer) layer.innerHTML = '';
+            selectedStickerEl = null;
+            showToast('🧹 სტიკერები გასუფთავდა');
+        }
+
+        function addStickerToLayer(stickerId, layerId, leftPct = 40, topPct = 40, sizePx = 48) {
+            const stickerDef = illustratedStickers.find(s => s.id === stickerId);
+            const layer = document.getElementById(layerId);
+            if (!stickerDef || !layer) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'placed-sticker pointer-events-auto';
+            wrapper.style.left = leftPct + '%';
+            wrapper.style.top = topPct + '%';
+            wrapper.style.width = sizePx + 'px';
+            wrapper.style.height = sizePx + 'px';
+            wrapper.dataset.stickerId = stickerId;
+            wrapper.dataset.rotation = '0';
+            wrapper.dataset.size = String(sizePx);
+
+            const artBox = document.createElement('div');
+            artBox.className = 'w-full h-full';
+            artBox.innerHTML = stickerDef.svg;
+
+            const controls = document.createElement('div');
+            controls.className = 'sticker-controls absolute -top-7 left-1/2 -translate-x-1/2 gap-1 bg-[#14072c] border border-purple-300/50 rounded-full px-1.5 py-0.5 shadow-lg z-30';
+            controls.innerHTML = `
+                <button type="button" data-act="grow" class="text-[10px] font-bold px-1 text-purple-100 hover:text-fuchsia-300">+</button>
+                <button type="button" data-act="shrink" class="text-[10px] font-bold px-1 text-purple-100 hover:text-fuchsia-300">-</button>
+                <button type="button" data-act="rot" class="text-[10px] font-bold px-1 text-purple-100 hover:text-fuchsia-300">↻</button>
+                <button type="button" data-act="del" class="text-[10px] font-bold px-1 text-rose-300 hover:text-rose-200">✕</button>
+            `;
+
+            controls.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                const btn = ev.target.closest('button');
+                if (!btn) return;
+                const act = btn.dataset.act;
+                let curSize = parseFloat(wrapper.dataset.size || sizePx);
+                let curRot = parseFloat(wrapper.dataset.rotation || '0');
+                if (act === 'grow') {
+                    curSize = Math.min(110, curSize + 8);
+                    wrapper.dataset.size = String(curSize);
+                    wrapper.style.width = curSize + 'px';
+                    wrapper.style.height = curSize + 'px';
+                } else if (act === 'shrink') {
+                    curSize = Math.max(26, curSize - 8);
+                    wrapper.dataset.size = String(curSize);
+                    wrapper.style.width = curSize + 'px';
+                    wrapper.style.height = curSize + 'px';
+                } else if (act === 'rot') {
+                    curRot = (curRot + 20) % 360;
+                    wrapper.dataset.rotation = String(curRot);
+                    artBox.style.transform = `rotate(${curRot}deg)`;
+                } else if (act === 'del') {
+                    wrapper.remove();
+                }
+            });
+
+            let dragging = false;
+            let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            const onPointerDown = (e) => {
+                if (e.target.closest('.sticker-controls')) return;
+                e.stopPropagation();
+                selectSticker(wrapper);
+                dragging = true;
+                const pt = e.touches ? e.touches[0] : e;
+                startX = pt.clientX;
+                startY = pt.clientY;
+                const layerRect = layer.getBoundingClientRect();
+                const elRect = wrapper.getBoundingClientRect();
+                origLeft = elRect.left - layerRect.left;
+                origTop = elRect.top - layerRect.top;
+            };
+
+            const onPointerMove = (e) => {
+                if (!dragging) return;
+                const pt = e.touches ? e.touches[0] : e;
+                const layerRect = layer.getBoundingClientRect();
+                const nextLeft = Math.max(0, Math.min(layerRect.width - wrapper.offsetWidth, origLeft + (pt.clientX - startX)));
+                const nextTop = Math.max(0, Math.min(layerRect.height - wrapper.offsetHeight, origTop + (pt.clientY - startY)));
+                wrapper.style.left = ((nextLeft / Math.max(1, layerRect.width)) * 100) + '%';
+                wrapper.style.top = ((nextTop / Math.max(1, layerRect.height)) * 100) + '%';
+            };
+
+            const onPointerUp = () => {
+                dragging = false;
+            };
+
+            wrapper.addEventListener('mousedown', onPointerDown);
+            wrapper.addEventListener('touchstart', onPointerDown, { passive: true });
+            window.addEventListener('mousemove', onPointerMove);
+            window.addEventListener('touchmove', onPointerMove, { passive: true });
+            window.addEventListener('mouseup', onPointerUp);
+            window.addEventListener('touchend', onPointerUp);
+
+            wrapper.appendChild(artBox);
+            wrapper.appendChild(controls);
+            layer.appendChild(wrapper);
+            selectSticker(wrapper);
+        }
+
+        function selectSticker(el) {
+            if (selectedStickerEl && selectedStickerEl !== el) {
+                selectedStickerEl.classList.remove('selected');
+            }
+            selectedStickerEl = el;
+            if (el) el.classList.add('selected');
+        }
+
+        function deselectStickers(e) {
+            if (e && e.target && e.target.closest('.placed-sticker')) return;
+            if (selectedStickerEl) {
+                selectedStickerEl.classList.remove('selected');
+                selectedStickerEl = null;
+            }
+        }
+
+        // ==========================================
+        // 7. DRAWING SHEET FOR SOFI
+        // ==========================================
+        let drawCanvas, drawCtx;
+        let isDrawing = false;
+        let brushMode = 'normal';
+        let brushColor = '#e879f9';
+        let isEraser = false;
+        let drawHistory = [];
+
+        function initDrawingCanvas() {
+            drawCanvas = document.getElementById('drawingCanvas');
+            if (!drawCanvas) return;
+            const parent = drawCanvas.parentElement;
+            const w = parent ? parent.clientWidth : 520;
+            const h = parent ? parent.clientHeight : 390;
+            const dpr = window.devicePixelRatio || 1;
+            drawCanvas.width = Math.max(1, Math.floor(w * dpr));
+            drawCanvas.height = Math.max(1, Math.floor(h * dpr));
+            drawCtx = drawCanvas.getContext('2d');
+            if (!drawCtx) return;
+            drawCtx.scale(dpr, dpr);
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
+
+            const getPos = (e) => {
+                const rect = drawCanvas.getBoundingClientRect();
+                const pt = e.touches ? e.touches[0] : e;
+                return {
+                    x: pt.clientX - rect.left,
+                    y: pt.clientY - rect.top
+                };
+            };
+
+            const startStroke = (e) => {
+                e.preventDefault();
+                saveDrawSnapshot();
+                isDrawing = true;
+                const pos = getPos(e);
+                drawCtx.beginPath();
+                drawCtx.moveTo(pos.x, pos.y);
+            };
+
+            const moveStroke = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                const sizeInput = document.getElementById('brushSizeInput');
+                const size = sizeInput ? parseFloat(sizeInput.value || '5') : 5;
+
+                drawCtx.save();
+                if (isEraser) {
+                    drawCtx.globalCompositeOperation = 'destination-out';
+                    drawCtx.lineWidth = size * 2.4;
+                    drawCtx.lineTo(pos.x, pos.y);
+                    drawCtx.stroke();
+                } else if (brushMode === 'neon') {
+                    drawCtx.shadowColor = brushColor;
+                    drawCtx.shadowBlur = 14;
+                    drawCtx.strokeStyle = brushColor;
+                    drawCtx.lineWidth = size;
+                    drawCtx.lineTo(pos.x, pos.y);
+                    drawCtx.stroke();
+                } else if (brushMode === 'sparkle') {
+                    drawCtx.fillStyle = brushColor;
+                    for (let i = 0; i < 3; i++) {
+                        const ox = (Math.random() - 0.5) * size * 3;
+                        const oy = (Math.random() - 0.5) * size * 3;
+                        drawCtx.beginPath();
+                        drawCtx.arc(pos.x + ox, pos.y + oy, Math.max(1.5, size * 0.35), 0, Math.PI * 2);
+                        drawCtx.fill();
+                    }
+                } else {
+                    drawCtx.strokeStyle = brushColor;
+                    drawCtx.lineWidth = size;
+                    drawCtx.lineTo(pos.x, pos.y);
+                    drawCtx.stroke();
+                }
+                drawCtx.restore();
+            };
+
+            const endStroke = () => {
+                if (!isDrawing) return;
+                isDrawing = false;
+                drawCtx.beginPath();
+            };
+
+            drawCanvas.addEventListener('mousedown', startStroke);
+            drawCanvas.addEventListener('mousemove', moveStroke);
+            window.addEventListener('mouseup', endStroke);
+            drawCanvas.addEventListener('touchstart', startStroke, { passive: false });
+            drawCanvas.addEventListener('touchmove', moveStroke, { passive: false });
+            window.addEventListener('touchend', endStroke);
+        }
+
+        function saveDrawSnapshot() {
+            if (!drawCanvas) return;
+            if (drawHistory.length > 18) drawHistory.shift();
+            drawHistory.push(drawCanvas.toDataURL());
+        }
+
+        function undoCanvas() {
+            if (!drawCanvas || !drawCtx || drawHistory.length === 0) return;
+            const prevUrl = drawHistory.pop();
+            const img = new Image();
+            img.onload = () => {
+                const dpr = window.devicePixelRatio || 1;
+                drawCtx.save();
+                drawCtx.setTransform(1, 0, 0, 1, 0, 0);
+                drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+                drawCtx.drawImage(img, 0, 0);
+                drawCtx.restore();
+                drawCtx.scale(dpr, dpr);
+            };
+            img.src = prevUrl;
+        }
+
+        function clearDrawingCanvas() {
+            if (!drawCanvas || !drawCtx) return;
+            saveDrawSnapshot();
+            drawCtx.save();
+            drawCtx.setTransform(1, 0, 0, 1, 0, 0);
+            drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            drawCtx.restore();
+            const layer = document.getElementById('drawStickersLayer');
+            if (layer) layer.innerHTML = '';
+        }
+
+        function setBrushMode(mode) {
+            brushMode = mode;
+            isEraser = false;
+            ['brushNormalBtn', 'brushNeonBtn', 'brushSparkleBtn'].forEach(id => {
+                const b = document.getElementById(id);
+                if (!b) return;
+                b.classList.remove('bg-purple-700', 'text-white');
+                b.classList.add('bg-[#241047]', 'text-purple-100');
+            });
+            const activeMap = { normal: 'brushNormalBtn', neon: 'brushNeonBtn', sparkle: 'brushSparkleBtn' };
+            const activeBtn = document.getElementById(activeMap[mode]);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-[#241047]', 'text-purple-100');
+                activeBtn.classList.add('bg-purple-700', 'text-white');
+            }
+            const eraserBtn = document.getElementById('eraserBtn');
+            if (eraserBtn) {
+                eraserBtn.classList.remove('bg-fuchsia-700', 'text-white');
+                eraserBtn.classList.add('bg-[#241047]', 'text-purple-100');
+            }
+        }
+
+        function toggleEraser() {
+            isEraser = !isEraser;
+            const eraserBtn = document.getElementById('eraserBtn');
+            if (eraserBtn) {
+                if (isEraser) {
+                    eraserBtn.classList.remove('bg-[#241047]', 'text-purple-100');
+                    eraserBtn.classList.add('bg-fuchsia-700', 'text-white');
+                } else {
+                    eraserBtn.classList.remove('bg-fuchsia-700', 'text-white');
+                    eraserBtn.classList.add('bg-[#241047]', 'text-purple-100');
+                }
+            }
+        }
+
+        function setBrushColor(hex) {
+            brushColor = hex;
+            isEraser = false;
+        }
+
+        function setPaperBg(colorHex) {
+            const wrap = document.getElementById('drawingWrapper');
+            if (wrap) wrap.style.backgroundColor = colorHex;
+        }
+
+        // ==========================================
+        // 8. PARTY GAMES (WHEEL, SCRATCH, TRUTH OR DARE)
+        // ==========================================
+        function setIncludeGame(include) {
+            includeGameInCard = include;
+            const yesBtn = document.getElementById('includeGameYesBtn');
+            const noBtn = document.getElementById('includeGameNoBtn');
+            const activeBox = document.getElementById('gameActiveContainer');
+            const disabledNote = document.getElementById('gameDisabledNotice');
+
+            if (yesBtn && noBtn) {
+                if (include) {
+                    yesBtn.className = 'px-3 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white text-xs font-extrabold shadow transition';
+                    noBtn.className = 'px-3 py-1.5 rounded-xl bg-[#241047] text-purple-200 border border-purple-400/30 text-xs font-bold transition';
+                } else {
+                    yesBtn.className = 'px-3 py-1.5 rounded-xl bg-[#241047] text-purple-200 border border-purple-400/30 text-xs font-bold transition';
+                    noBtn.className = 'px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-purple-700 text-white text-xs font-extrabold shadow transition';
+                }
+            }
+            if (activeBox) activeBox.classList.toggle('hidden', !include);
+            if (disabledNote) disabledNote.classList.toggle('hidden', include);
+        }
+
+        function selectPartyGame(type) {
+            currentGameType = type;
+            const tabs = {
+                wheel: { btn: 'gameSelectWheel', box: 'gameConfigWheel' },
+                scratch: { btn: 'gameSelectScratch', box: 'gameConfigScratch' },
+                truth: { btn: 'gameSelectTruth', box: 'gameConfigTruth' }
+            };
+            Object.entries(tabs).forEach(([k, cfg]) => {
+                const btn = document.getElementById(cfg.btn);
+                const box = document.getElementById(cfg.box);
+                if (box) box.classList.toggle('hidden', k !== type);
+                if (btn) {
+                    if (k === type) {
+                        btn.className = 'p-2.5 rounded-2xl bg-gradient-to-br from-purple-700 to-fuchsia-600 text-white font-bold text-xs shadow-md flex flex-col items-center gap-1 transition';
+                    } else {
+                        btn.className = 'p-2.5 rounded-2xl bg-[#1b0b3a] hover:bg-purple-900/70 text-purple-100 border border-purple-400/30 font-bold text-xs shadow-sm flex flex-col items-center gap-1 transition';
+                    }
+                }
+            });
+            if (type === 'wheel') drawFortuneWheel('fortuneWheelCanvas');
+            if (type === 'scratch') initScratchCard('scratchCanvasPreview');
+        }
+
+        function getWheelItems() {
+            const inputs = Array.from(document.querySelectorAll('#wheelInputsGrid .wheel-opt'));
+            const vals = inputs.map(inp => inp.value.trim()).filter(Boolean);
+            return vals.length >= 2 ? vals : [
+                'ყავა და ნამცხვარი',
+                'კოკტეილი',
+                'ტკბილეული',
+                'საიდუმლო საჩუქარი',
+                'მარტივი სურვილი',
+                'სასმელი',
+                'საყვარელი სნექი',
+                'რამე ღონისძიებაზე დაპატიჟება',
+                'შემდეგ წელს ცადე((('
+            ];
+        }
+
+        // Dotted die pip map (3x3 grid indices 0..8)
+        const diePipPatterns = {
+            1: [4],
+            2: [2, 6],
+            3: [2, 4, 6],
+            4: [0, 2, 6, 8],
+            5: [0, 2, 4, 6, 8],
+            6: [0, 2, 3, 5, 6, 8]
+        };
+
+        function renderDottedDieFace(elId, value) {
+            const dieEl = document.getElementById(elId);
+            if (!dieEl) return;
+            const activePips = diePipPatterns[value] || [4];
+            const pips = dieEl.querySelectorAll('.die-pip');
+            pips.forEach((pip, idx) => {
+                pip.classList.toggle('on', activePips.includes(idx));
+            });
+        }
+
+        function rollSenderDice() {
+            const dieEl = document.getElementById('senderDottedDie');
+            const status = document.getElementById('senderDiceStatus');
+            if (dieEl) dieEl.classList.add('die-rolling');
+
+            let ticks = 0;
+            const anim = setInterval(() => {
+                ticks++;
+                const temp = Math.floor(Math.random() * 6) + 1;
+                renderDottedDieFace('senderDottedDie', temp);
+                if (ticks >= 10) {
+                    clearInterval(anim);
+                    if (dieEl) dieEl.classList.remove('die-rolling');
+                    senderDiceRoll = Math.floor(Math.random() * 6) + 1;
+                    recipientDiceRoll = null;
+                    renderDottedDieFace('senderDottedDie', senderDiceRoll);
+                    if (status) {
+                        status.textContent = `ამოვიდა ${senderDiceRoll} წერტილი! სოფის ბორბალი გაეხსნება, თუ ${senderDiceRoll}-ზე მეტს გააგორებს.`;
+                    }
+                    showToast(`🎲 კამათელზე ამოვიდა: ${senderDiceRoll}`);
+                }
+            }, 55);
+        }
+
+        function rollRecipientDice() {
+            if (senderDiceRoll === null) {
+                senderDiceRoll = Math.floor(Math.random() * 5) + 1;
+            }
+            const recDie = document.getElementById('sofiRollDiceBtn');
+            const resText = document.getElementById('sofiDiceDuelResultText');
+            const wheelArea = document.getElementById('sofiWheelUnlockedArea');
+
+            renderDottedDieFace('sofiViewSenderDie', senderDiceRoll);
+            if (recDie) recDie.classList.add('die-rolling');
+
+            let ticks = 0;
+            const anim = setInterval(() => {
+                ticks++;
+                const temp = Math.floor(Math.random() * 6) + 1;
+                renderDottedDieFace('sofiRollDiceBtn', temp);
+                if (ticks >= 12) {
+                    clearInterval(anim);
+                    if (recDie) {
+                        recDie.classList.remove('die-rolling');
+                        recDie.disabled = true;
+                    }
+                    recipientDiceRoll = Math.floor(Math.random() * 6) + 1;
+                    renderDottedDieFace('sofiRollDiceBtn', recipientDiceRoll);
+
+                    if (recipientDiceRoll > senderDiceRoll) {
+                        if (resText) {
+                            resText.textContent = `🎉 გილოცავ სოფი! (${recipientDiceRoll} > ${senderDiceRoll}) — ბედის ბორბალი გაიხსნა!`;
+                        }
+                        if (wheelArea) {
+                            wheelArea.classList.remove('hidden');
+                            wheelArea.classList.add('flex');
+                        }
+                        drawFortuneWheel('sofiWheelCanvas');
+                        fireLavenderFireworks();
+                    } else {
+                        if (resText) {
+                            resText.textContent = `🔒 უპს! გამგზავნს მეტი ან ტოლი ქულა ჰქონდა (${senderDiceRoll} vs ${recipientDiceRoll}) — ბორბალი არ გაიხსნა!`;
+                        }
+                        if (wheelArea) {
+                            wheelArea.classList.add('hidden');
+                            wheelArea.classList.remove('flex');
+                        }
+                    }
+                }
+            }, 60);
+        }
+
+        function updateWheelLabels() {
+            drawFortuneWheel('fortuneWheelCanvas');
+        }
+
+        const wheelAngles = {};
+        function drawFortuneWheel(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const items = getWheelItems();
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = Math.min(cx, cy) - 6;
+            const arc = (Math.PI * 2) / items.length;
+            const rot = wheelAngles[canvasId] || 0;
+            const palette = ['#7e22ce', '#c026d3', '#4f46e5', '#9333ea', '#a21caf', '#6d28d9'];
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            items.forEach((label, idx) => {
+                const startAngle = rot + idx * arc;
+                const endAngle = startAngle + arc;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = palette[idx % palette.length];
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 9.5px "Noto Sans Georgian", sans-serif';
+                const shortLabel = label.length > 24 ? label.slice(0, 23) + '…' : label;
+                ctx.fillText(shortLabel, radius - 10, 3.5);
+                ctx.restore();
+            });
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+            ctx.fillStyle = '#fef08a';
+            ctx.fill();
+            ctx.strokeStyle = '#581c87';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        const wheelSpinning = {};
+        function spinFortuneWheel(canvasId, resultId) {
+            if (wheelSpinning[canvasId]) return;
+            wheelSpinning[canvasId] = true;
+
+            const items = getWheelItems();
+            const resEl = document.getElementById(resultId);
+            if (resEl) resEl.textContent = '🎡 ბორბალი ტრიალებს...';
+
+            const startRot = wheelAngles[canvasId] || 0;
+            const extraTurns = (5 + Math.random() * 4) * Math.PI * 2;
+            const targetRot = startRot + extraTurns;
+            const duration = 3400;
+            const startTime = performance.now();
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / duration);
+                const easeOut = 1 - Math.pow(1 - t, 3);
+                wheelAngles[canvasId] = startRot + (targetRot - startRot) * easeOut;
+                drawFortuneWheel(canvasId);
+
+                if (t < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    wheelSpinning[canvasId] = false;
+                    const arc = (Math.PI * 2) / items.length;
+                    const pointerAngle = (Math.PI * 1.5 - (wheelAngles[canvasId] % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                    const winningIdx = Math.floor(pointerAngle / arc) % items.length;
+                    const prize = items[winningIdx];
+                    if (resEl) resEl.textContent = `🎉 ამოვიდა: ${prize}!`;
+                    fireLavenderFireworks();
+                }
+            }
+            requestAnimationFrame(animateSpin);
+        }
+
+        const scratchJokesPool = [
+            { text: "შენ მოიგე უამრავი სიყვარული, ბედნიერება და ულევი ღიმილი! 💜✨", weight: 16 },
+            { text: "ანეკდოტი: — სოფი, რამდენი წლის ხდები? — იმდენის, რომ ყველა სურვილის ასრულების უფლება მაქვს! 👑😂", weight: 12 },
+            { text: "ანეკდოტი: ლექტორი ეკითხება სტუდენტს: — რატომ დააგვიანე? — სოფის დაბადების დღის სურვილებს ვუთვლიდი და ვერ დავამთავრე! 📚😄", weight: 11 },
+            { text: "სოფი, იმდენი ტორტი და ყავა გქონდეს, დიეტას დაბადების დღის მერეც ვერ გაახსენდეს! 🎂☕", weight: 11 },
+            { text: "ანეკდოტი: — სოფი, შენი სურვილი ჩაიფიქრე? — კი, მინდა ყოველი დღე პარასკევი იყოს და დაბადების დღე კვირაში ორჯერ მქონდეს! 🎉😆", weight: 10 },
+            { text: "ხუმრობა: დღეს ოფიციალურად გაქვს უფლება, ყველა საქმე გადადო და მხოლოდ საჩუქრები გახსნა! 🎁👑", weight: 10 },
+            { text: "ანეკდოტი: მეგობარი ეუბნება სოფის: — საჩუქარი ვერ მოვიფიქრე და ჩემი თავი მოგიტანე! — მშვენიერია, ქვითარიც მოაყოლე? 😂💜", weight: 8 },
+            { text: "სოფი, შენი ბედნიერების ბატარეა სულ 100%-ზე იყოს და დამტენი არასდროს დაგჭირდეს! 🔋✨", weight: 7 },
+            { text: "ანეკდოტი: — სოფი, სანთლების ჩაქრობისას რა ჩაიფიქრე? — რომ ეს ტორტი კალორიებს არ შეიცავდეს! 🍰🤣", weight: 6 },
+            { text: "ხუმრობა: ჯგუფის საერთო გადაწყვეტილებით, დღეს შენი ყველა კაპრიზი კანონია! 📜👸", weight: 4 },
+            { text: "ანეკდოტი: — სოფი, რა გინდა დაბადების დღეზე? — ცოტა სიმშვიდე, ბევრი ფული და ერთი კარგი კოქტეილი! 🍹😎", weight: 3 },
+            { text: "იშვიათი ოქროს ბილეთი! ამ ბარათის მფლობელს ეკუთვნის ყველაზე თბილი ჩახუტება ჯგუფელისგან! 🌟🤗", weight: 2 }
+        ];
+
+        function pickRandomWeightedJoke() {
+            const totalWeight = scratchJokesPool.reduce((acc, item) => acc + item.weight, 0);
+            let rand = Math.random() * totalWeight;
+            let chosen = scratchJokesPool[0];
+            for (const item of scratchJokesPool) {
+                if (rand < item.weight) {
+                    chosen = item;
+                    break;
+                }
+                rand -= item.weight;
+            }
+            const pct = Math.round((chosen.weight / totalWeight) * 100);
+            const inp = document.getElementById('scratchSecretInput');
+            const badge = document.getElementById('scratchProbabilityBadge');
+            if (inp) inp.value = chosen.text;
+            if (badge) badge.textContent = `🎯 ამოვიდა შემთხვევითი შერჩევით (ამოსვლის ალბათობა: ${pct}%)`;
+            updateScratchSecretText(chosen.text);
+            initScratchCard('scratchCanvasPreview');
+        }
+
+        function updateScratchSecretText(val) {
+            const txt = val.trim() || 'შენ მოიგე უამრავი სიყვარული და ბედნიერება! 💜✨';
+            const prev = document.getElementById('scratchHiddenTextPreview');
+            const sofiPrev = document.getElementById('sofiScratchSecretText');
+            if (prev) prev.textContent = txt;
+            if (sofiPrev) sofiPrev.textContent = txt;
+        }
+
+        function initScratchCard(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            ctx.globalCompositeOperation = 'source-over';
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#7e22ce');
+            grad.addColorStop(0.5, '#c026d3');
+            grad.addColorStop(1, '#581c87');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#fef08a';
+            ctx.font = 'bold 14px "Noto Sans Georgian", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ გადაფხიკე ხუმრობის სანახავად ✨', canvas.width / 2, canvas.height / 2 + 5);
+
+            ctx.globalCompositeOperation = 'destination-out';
+            let scratching = false;
+
+            const scratchAt = (e) => {
+                if (!scratching) return;
+                if (e.cancelable) e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const pt = e.touches ? e.touches[0] : e;
+                const scaleX = canvas.width / Math.max(1, rect.width);
+                const scaleY = canvas.height / Math.max(1, rect.height);
+                const x = (pt.clientX - rect.left) * scaleX;
+                const y = (pt.clientY - rect.top) * scaleY;
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+            };
+
+            canvas.onmousedown = (e) => { scratching = true; scratchAt(e); };
+            canvas.onmouseup = () => { scratching = false; };
+            canvas.onmouseleave = () => { scratching = false; };
+            canvas.onmousemove = scratchAt;
+            canvas.ontouchstart = (e) => { scratching = true; scratchAt(e); };
+            canvas.ontouchend = () => { scratching = false; };
+            canvas.ontouchmove = scratchAt;
+        }
+        async function drawLayerStickersToCanvas(ctx, layerId, targetW, targetH) {
+            const layer = document.getElementById(layerId);
+            if (!layer) return;
+            const layerRect = layer.getBoundingClientRect();
+            const scaleX = layerRect.width > 0 ? targetW / layerRect.width : targetW / 460;
+            const scaleY = layerRect.height > 0 ? targetH / layerRect.height : targetH / 525;
+
+            const stickers = Array.from(layer.querySelectorAll('.placed-sticker'));
+            for (const el of stickers) {
+                const stId = el.dataset.stickerId;
+                const stDef = illustratedStickers.find(s => s.id === stId);
+                if (!stDef) continue;
+
+                const sizePx = parseFloat(el.dataset.size || '48');
+                const rotDeg = parseFloat(el.dataset.rotation || '0');
+                const leftPct = parseFloat(el.style.left || '0') / 100;
+                const topPct = parseFloat(el.style.top || '0') / 100;
+
+                const drawW = sizePx * scaleX;
+                const drawH = sizePx * scaleY;
+                const drawX = leftPct * targetW;
+                const drawY = topPct * targetH;
+
+                const svgBlob = new Blob([stDef.svg], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(svgBlob);
+                await new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        ctx.save();
+                        ctx.translate(drawX + drawW / 2, drawY + drawH / 2);
+                        ctx.rotate((rotDeg * Math.PI) / 180);
+                        ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                        ctx.restore();
+                        URL.revokeObjectURL(url);
+                        resolve();
+                    };
+                    img.onerror = () => {
+                        URL.revokeObjectURL(url);
+                        resolve();
+                    };
+                    img.src = url;
+                });
+            }
+        }
+
+        async function renderCompositeCardDataURL() {
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = 900;
+            exportCanvas.height = 1040;
+            const ctx = exportCanvas.getContext('2d');
+            if (!ctx) return '';
+
+            const sceneCanvas = document.getElementById('cardSceneCanvas');
+            if (sceneCanvas) {
+                ctx.drawImage(sceneCanvas, 0, 0, exportCanvas.width, exportCanvas.height);
+            } else {
+                ctx.fillStyle = '#190933';
+                ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+            }
+
+            // Apply active mood tint
+            ctx.fillStyle = currentCardMood === 'violet'
+                ? 'rgba(112, 26, 117, 0.35)'
+                : currentCardMood === 'frost'
+                    ? 'rgba(12, 74, 110, 0.30)'
+                    : 'rgba(30, 27, 75, 0.20)';
+            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+            // Ornamental frame border
+            ctx.strokeStyle = 'rgba(233, 213, 255, 0.72)';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([14, 9]);
+            ctx.strokeRect(32, 32, exportCanvas.width - 64, exportCanvas.height - 64);
+            ctx.setLineDash([]);
+
+            // Dark readable text card box
+            ctx.fillStyle = 'rgba(11, 4, 28, 0.72)';
+            ctx.beginPath();
+            ctx.roundRect(70, 290, exportCanvas.width - 140, 390, 32);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(216, 180, 254, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#f5d0fe';
+            ctx.font = 'bold 24px "Noto Sans Georgian", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ გილოცავ დაბადების დღეს ✨', exportCanvas.width / 2, 115);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'italic bold 52px "Noto Serif Georgian", serif';
+            ctx.fillText(document.getElementById('cardHeading')?.textContent || 'ძვირფასო სოფი!', exportCanvas.width / 2, 185);
+
+            const msg = document.getElementById('cardMessageDisplay')?.textContent || '';
+            ctx.fillStyle = '#faf5ff';
+            ctx.font = 'italic 29px "Noto Serif Georgian", serif';
+            wrapCanvasText(ctx, msg, exportCanvas.width / 2, 365, exportCanvas.width - 200, 46);
+
+            const sig = document.getElementById('cardSignatureDisplay')?.textContent || '';
+            ctx.fillStyle = '#f5d0fe';
+            ctx.font = 'italic bold 28px "Noto Serif Georgian", serif';
+            ctx.fillText(sig, exportCanvas.width / 2, 945);
+
+            // Render placed stickers on top of exported card
+            await drawLayerStickersToCanvas(ctx, 'cardStickersLayer', exportCanvas.width, exportCanvas.height);
+
+            return exportCanvas.toDataURL('image/png');
+        }
+
+        async function renderDrawingCompositeDataURL() {
+            const out = document.createElement('canvas');
+            out.width = 800;
+            out.height = 600;
+            const ctx = out.getContext('2d');
+            if (!ctx) return '';
+
+            const wrap = document.getElementById('drawingWrapper');
+            ctx.fillStyle = (wrap && wrap.style.backgroundColor) ? wrap.style.backgroundColor : '#faf5ff';
+            ctx.fillRect(0, 0, out.width, out.height);
+
+            if (drawCanvas && drawCanvas.width > 0 && drawCanvas.height > 0) {
+                ctx.drawImage(drawCanvas, 0, 0, out.width, out.height);
+            }
+            await drawLayerStickersToCanvas(ctx, 'drawStickersLayer', out.width, out.height);
+            return out.toDataURL('image/png');
+        }
+
+        // ==========================================
+        // 9. NAVIGATION, PREVIEW & SEND MODAL
+        // ==========================================
+        function switchPage(pageKey) {
+            currentActivePage = pageKey;
+            const sections = {
+                card: 'pageCardSection',
+                draw: 'pageDrawSection',
+                game: 'pageGameSection'
+            };
+            const tabs = {
+                card: 'tabCardBtn',
+                draw: 'tabDrawBtn',
+                game: 'tabGameBtn'
+            };
+
+            Object.entries(sections).forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (key === pageKey) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+
+            Object.entries(tabs).forEach(([key, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (key === pageKey) {
+                    btn.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow-md';
+                } else {
+                    btn.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-purple-200 hover:bg-purple-900/50';
+                }
+            });
+
+            if (pageKey === 'draw') initDrawingCanvas();
+            if (pageKey === 'game') selectPartyGame(currentGameType);
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let curY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, curY);
+                    line = words[n] + ' ';
+                    curY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            if (line.trim()) {
+                ctx.fillText(line.trim(), x, curY);
+            }
+        }
+
+        function revealTruthOrDare(choice) {
+            if (choice === 'truth') {
+                const q = document.getElementById('truthQuestionInput')?.value || 'რა იყო ყველაზე დაუვიწყარი მომენტი ჩვენს ჯგუფთან ერთად? 😄';
+                const target = document.getElementById('sofiTruthRevealText');
+                if (target) target.textContent = q;
+            } else {
+                const d = document.getElementById('dareTaskInput')?.value || 'ჩაიფიქრე სურვილი და ჩააგდე სელფი ჯგუფში! 📸👑';
+                const target = document.getElementById('sofiDareRevealText');
+                if (target) target.textContent = d;
+            }
+            fireLavenderFireworks();
+        }
+
+        async function toggleSofiPreviewMode() {
+            isPreviewMode = !isPreviewMode;
+            const builder = document.getElementById('builderWorkspace');
+            const recipient = document.getElementById('sofiRecipientView');
+            const banner = document.getElementById('sofiPreviewBanner');
+            const btnText = document.getElementById('previewToggleText');
+
+            if (isPreviewMode) {
+                const [cardImgUrl, drawImgUrl] = await Promise.all([
+                    renderCompositeCardDataURL(),
+                    renderDrawingCompositeDataURL()
+                ]);
+                const viewImg = document.getElementById('sofiViewCardImg');
+                const viewDrawImg = document.getElementById('sofiViewDrawingImg');
+                if (viewImg && cardImgUrl) viewImg.src = cardImgUrl;
+                if (viewDrawImg && drawImgUrl) viewDrawImg.src = drawImgUrl;
+
+                const wheelBox = document.getElementById('sofiPlayWheelBox');
+                const scratchBox = document.getElementById('sofiPlayScratchBox');
+                const truthBox = document.getElementById('sofiPlayTruthBox');
+                const gameCard = document.getElementById('sofiGameSectionCard');
+                const titleEl = document.getElementById('sofiGameTitle');
+
+                if (gameCard) gameCard.classList.toggle('hidden', !includeGameInCard);
+                if (wheelBox) wheelBox.classList.toggle('hidden', currentGameType !== 'wheel');
+                if (scratchBox) scratchBox.classList.toggle('hidden', currentGameType !== 'scratch');
+                if (truthBox) truthBox.classList.toggle('hidden', currentGameType !== 'truth');
+
+                if (includeGameInCard && currentGameType === 'wheel') {
+                    if (titleEl) titleEl.textContent = '🎡 სურვილების ბედის ბორბალი';
+                    const resText = document.getElementById('sofiDiceDuelResultText');
+                    const wheelArea = document.getElementById('sofiWheelUnlockedArea');
+                    const rollBtn = document.getElementById('sofiRollDiceBtn');
+
+                    if (senderDiceRoll === null) {
+                        senderDiceRoll = Math.floor(Math.random() * 5) + 1;
+                    }
+                    recipientDiceRoll = null;
+                    renderDottedDieFace('sofiViewSenderDie', senderDiceRoll);
+                    renderDottedDieFace('sofiRollDiceBtn', 5);
+                    if (resText) resText.textContent = `დააჭირე შენს კამათელს — თუ ${senderDiceRoll}-ზე მეტი წერტილი ამოვა, ბორბალი გაიხსნება!`;
+                    if (rollBtn) rollBtn.disabled = false;
+                    if (wheelArea) {
+                        wheelArea.classList.add('hidden');
+                        wheelArea.classList.remove('flex');
+                    }
+                    drawFortuneWheel('sofiWheelCanvas');
+                } else if (includeGameInCard && currentGameType === 'scratch') {
+                    if (titleEl) titleEl.textContent = '🪙 გადასაფხეკი ხუმრობა და სიურპრიზი';
+                    updateScratchSecretText(document.getElementById('scratchSecretInput')?.value || '');
+                    initScratchCard('sofiScratchCanvas');
+                } else if (includeGameInCard) {
+                    if (titleEl) titleEl.textContent = '🎲 სიმართლე თუ გამოწვევა';
+                }
+
+                if (builder) builder.classList.add('hidden');
+                if (recipient) recipient.classList.remove('hidden');
+                if (banner) banner.classList.remove('hidden');
+                if (btnText) btnText.textContent = 'რედაქტირება';
+            } else {
+                if (builder) builder.classList.remove('hidden');
+                if (recipient) recipient.classList.add('hidden');
+                if (banner) banner.classList.add('hidden');
+                if (btnText) btnText.textContent = 'სოფის ხედით';
+            }
+        }
+
+        async function prepareAndSendCard() {
+            const btn = document.getElementById('sendCardSubmitBtn');
+            const rawName = (document.getElementById('senderNameInput')?.value || '').trim();
+            const senderLabel = isIncognito ? 'ინკოგნიტო ჯგუფელი 🎭' : (rawName || 'ჯგუფელი');
+            const msgText = document.getElementById('cardMessageDisplay')?.textContent || '';
+
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ იგზავნება სოფის მეილზე...';
+            }
+
+            try {
+                const [imgDataUrl, drawingDataUrl] = await Promise.all([
+                    renderCompositeCardDataURL(),
+                    renderDrawingCompositeDataURL()
+                ]);
+
+                // Build compact Sofi recipient state payload so Sofi opens her interactive view directly
+                const giftPayload = {
+                    sender: senderLabel,
+                    heading: document.getElementById('cardHeading')?.textContent || 'ძვირფასო სოფი!',
+                    message: msgText,
+                    signature: document.getElementById('cardSignatureDisplay')?.textContent || 'სიყვარულით, შენი ჯგუფელისგან 💜',
+                    designId: selectedCardDesignId,
+                    includeGame: includeGameInCard,
+                    gameType: currentGameType,
+                    wheelItems: getWheelItems(),
+                    senderDice: senderDiceRoll ?? (Math.floor(Math.random() * 5) + 1),
+                    scratchJoke: document.getElementById('scratchSecretInput')?.value || '',
+                    truthQ: document.getElementById('truthQuestionInput')?.value || '',
+                    dareTask: document.getElementById('dareTaskInput')?.value || ''
+                };
+
+                const encodedPayload = btoa(unescape(encodeURIComponent(JSON.stringify(giftPayload))));
+                const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                const sofiInteractiveUrl = `${baseUrl}?sofi_gift=1&d=${encodeURIComponent(encodedPayload)}`;
+
+                // Send to Python Flask Backend (/api/send-card) hosted on Render.com
+                let serverSent = false;
+                try {
+                    const apiRes = await fetch('/api/send-card', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            recipientEmail: SOFI_RECIPIENT_EMAIL,
+                            senderName: senderLabel,
+                            messageText: msgText,
+                            sofiViewUrl: sofiInteractiveUrl,
+                            cardImageBase64: imgDataUrl,
+                            drawingImageBase64: drawingDataUrl,
+                            giftPayload
+                        })
+                    });
+                    if (apiRes.ok) {
+                        const data = await apiRes.json();
+                        if (data && data.ok) serverSent = true;
+                    }
+                } catch (_) {
+                    serverSent = false;
+                }
+
+                const previewImg = document.getElementById('finalCardPreviewImg');
+                if (previewImg && imgDataUrl) previewImg.src = imgDataUrl;
+
+                const summaryEl = document.getElementById('modalSenderSummary');
+                if (summaryEl) summaryEl.textContent = `გამგზავნი: ${senderLabel}`;
+
+                const modalTitle = document.getElementById('sendModalTitle');
+                const modalSub = document.getElementById('sendModalSubtitle');
+                const linkBox = document.getElementById('sofiShareableLinkBox');
+
+                if (serverSent) {
+                    if (modalTitle) modalTitle.textContent = '🎉 გაიგზავნა სოფის მეილზე!';
+                    if (modalSub) modalSub.textContent = 'ბარათი, ნახატი და სოფის ინტერაქტიული ხედი ავტომატურად გაეგზავნა სოფის მეილზე 💜';
+                    showToast('✅ წარმატებით გაიგზავნა სოფის მეილზე!');
+                } else {
+                    if (modalTitle) modalTitle.textContent = 'მისალოცი ბარათი სოფისთვის მზადაა!';
+                    if (modalSub) modalSub.textContent = 'დააჭირე „Gmail-ში გახსნა“-ს ან გააზიარე სოფის ხედის ბმული 💜';
+                }
+
+                if (linkBox && baseUrl.startsWith('http')) {
+                    linkBox.href = sofiInteractiveUrl;
+                    linkBox.textContent = '🔗 გახსენი სოფის ინტერაქტიული ხედის ბმული';
+                    linkBox.classList.remove('hidden');
+                }
+
+                const subject = encodeURIComponent(`💜 დაბადების დღის მისალოცი ბარათი სოფის — ${senderLabel}`);
+                const diceNote = !includeGameInCard
+                    ? '\n💜 გაგზავნილია თამაშის გარეშე.'
+                    : currentGameType === 'wheel'
+                        ? `\n🎲 ბედის ბორბლის კამათელი: გამგზავნის ქულა = ${giftPayload.senderDice} (სოფიმ მეტი უნდა გააგოროს ბორბლის გასახსნელად!)`
+                        : '';
+                const interactiveNote = baseUrl.startsWith('http')
+                    ? `\n\n🎁 გახსენი შენი ინტერაქტიული ბარათი და ითამაშე აქ:\n${sofiInteractiveUrl}`
+                    : '';
+                const body = encodeURIComponent(
+                    `გილოცავ დაბადების დღეს, სოფი! 💜\n\n${msgText}\n\nგამგზავნი: ${senderLabel}${diceNote}${interactiveNote}`
+                );
+
+                const gmailBtn = document.getElementById('gmailComposeBtn');
+                const mailtoBtn = document.getElementById('mailtoFallbackBtn');
+                if (gmailBtn) {
+                    gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SOFI_RECIPIENT_EMAIL)}&su=${subject}&body=${body}`;
+                }
+                if (mailtoBtn) {
+                    mailtoBtn.href = `mailto:${encodeURIComponent(SOFI_RECIPIENT_EMAIL)}?subject=${subject}&body=${body}`;
+                }
+
+                const modal = document.getElementById('sendModal');
+                if (modal) modal.classList.remove('hidden');
+                fireLavenderFireworks();
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = '💜 მისალოცი ბარათის გაგზავნა სოფისთან';
+                }
+            }
+        }
+
+        function loadRecipientGiftFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('sofi_gift') !== '1') return;
+            const rawD = params.get('d');
+            if (!rawD) return;
+
+            try {
+                const decoded = JSON.parse(decodeURIComponent(escape(atob(rawD))));
+                if (decoded.heading) {
+                    const h = document.getElementById('cardHeading');
+                    if (h) h.textContent = decoded.heading;
+                }
+                if (decoded.message) {
+                    const m = document.getElementById('cardMessageDisplay');
+                    if (m) m.textContent = decoded.message;
+                }
+                if (decoded.signature) {
+                    const s = document.getElementById('cardSignatureDisplay');
+                    if (s) s.textContent = decoded.signature;
+                }
+                if (decoded.designId) {
+                    selectCardDesignPreset(decoded.designId);
+                }
+                includeGameInCard = decoded.includeGame !== false;
+                currentGameType = decoded.gameType || 'wheel';
+                senderDiceRoll = decoded.senderDice || 3;
+
+                if (Array.isArray(decoded.wheelItems) && decoded.wheelItems.length >= 2) {
+                    const inputs = document.querySelectorAll('#wheelInputsGrid .wheel-opt');
+                    decoded.wheelItems.forEach((txt, i) => {
+                        if (inputs[i]) inputs[i].value = txt;
+                    });
+                }
+                if (decoded.scratchJoke) {
+                    const sInp = document.getElementById('scratchSecretInput');
+                    if (sInp) sInp.value = decoded.scratchJoke;
+                    updateScratchSecretText(decoded.scratchJoke);
+                }
+                if (decoded.truthQ) {
+                    const tInp = document.getElementById('truthQuestionInput');
+                    if (tInp) tInp.value = decoded.truthQ;
+                }
+                if (decoded.dareTask) {
+                    const dInp = document.getElementById('dareTaskInput');
+                    if (dInp) dInp.value = decoded.dareTask;
+                }
+
+                // Switch directly into Sofi's recipient view and hide edit controls
+                toggleSofiPreviewMode();
+                const banner = document.getElementById('sofiPreviewBanner');
+                const toggleBtn = document.getElementById('previewToggleBtn');
+                const tabsBar = document.getElementById('studioTabsBar');
+                if (banner) banner.classList.add('hidden');
+                if (toggleBtn) toggleBtn.classList.add('hidden');
+                if (tabsBar) tabsBar.classList.add('hidden');
+            } catch (err) {
+                console.error('Failed to parse Sofi gift URL:', err);
+            }
+        }
